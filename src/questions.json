@@ -602,6 +602,92 @@
     }
   },
   {
+    "id": "lists-easy-3",
+    "topic": "lists",
+    "difficulty": "easy",
+    "description": "Adds the two lists together, item by item",
+    "wrongDescriptions": [
+      "Joins the two lists into one longer list",
+      "Keeps the larger item at each position",
+      "Alternates between items from the two lists"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(a, b):\n    result = []\n    for x, y in zip(a, b):\n        result.append(x + y)\n    return result",
+        "call": "f([1, 2, 3], [10, 20, 30])",
+        "answer": "[11, 22, 33]"
+      },
+      "javascript": {
+        "code": "function f(a, b) {\n  const result = [];\n  for (let i = 0; i < a.length; i++) {\n    result.push(a[i] + b[i]);\n  }\n  return result;\n}",
+        "call": "f([1, 2, 3], [10, 20, 30])",
+        "answer": "[11,22,33]"
+      },
+      "go": {
+        "code": "func f(a, b []int) []int {\n\tresult := []int{}\n\tfor i := range a {\n\t\tresult = append(result, a[i]+b[i])\n\t}\n\treturn result\n}",
+        "call": "f([]int{1, 2, 3}, []int{10, 20, 30})",
+        "answer": "[11,22,33]"
+      },
+      "rust": {
+        "code": "fn f(a: &[i32], b: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    for (x, y) in a.iter().zip(b) {\n        result.push(x + y);\n    }\n    result\n}",
+        "call": "f(&[1, 2, 3], &[10, 20, 30])",
+        "answer": "[11,22,33]"
+      },
+      "java": {
+        "code": "static int[] f(int[] a, int[] b) {\n    int[] result = new int[a.length];\n    for (int i = 0; i < a.length; i++) {\n        result[i] = a[i] + b[i];\n    }\n    return result;\n}",
+        "call": "f(new int[] {1, 2, 3}, new int[] {10, 20, 30})",
+        "answer": "[11,22,33]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> a, vector<int> b) {\n    vector<int> result;\n    for (int i = 0; i < a.size(); i++) {\n        result.push_back(a[i] + b[i]);\n    }\n    return result;\n}",
+        "call": "f({1, 2, 3}, {10, 20, 30})",
+        "answer": "[11,22,33]"
+      }
+    }
+  },
+  {
+    "id": "lists-easy-4",
+    "topic": "lists",
+    "difficulty": "easy",
+    "description": "Checks whether the list is sorted from smallest to largest",
+    "wrongDescriptions": [
+      "Checks whether the list is sorted from largest to smallest",
+      "Checks whether every number in the list is different",
+      "Checks whether each number is exactly 1 more than the last"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    for i in range(1, len(nums)):\n        if nums[i] < nums[i - 1]:\n            return False\n    return True",
+        "call": "f([1, 2, 2, 5])",
+        "answer": "True"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  for (let i = 1; i < nums.length; i++) {\n    if (nums[i] < nums[i - 1]) {\n      return false;\n    }\n  }\n  return true;\n}",
+        "call": "f([1, 2, 2, 5])",
+        "answer": "true"
+      },
+      "go": {
+        "code": "func f(nums []int) bool {\n\tfor i := 1; i < len(nums); i++ {\n\t\tif nums[i] < nums[i-1] {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}",
+        "call": "f([]int{1, 2, 2, 5})",
+        "answer": "true"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> bool {\n    for i in 1..nums.len() {\n        if nums[i] < nums[i - 1] {\n            return false;\n        }\n    }\n    true\n}",
+        "call": "f(&[1, 2, 2, 5])",
+        "answer": "true"
+      },
+      "java": {
+        "code": "static boolean f(int[] nums) {\n    for (int i = 1; i < nums.length; i++) {\n        if (nums[i] < nums[i - 1]) {\n            return false;\n        }\n    }\n    return true;\n}",
+        "call": "f(new int[] {1, 2, 2, 5})",
+        "answer": "true"
+      },
+      "cpp": {
+        "code": "bool f(vector<int> nums) {\n    for (int i = 1; i < nums.size(); i++) {\n        if (nums[i] < nums[i - 1]) {\n            return false;\n        }\n    }\n    return true;\n}",
+        "call": "f({1, 2, 2, 5})",
+        "answer": "true"
+      }
+    }
+  },
+  {
     "id": "lists-medium-1",
     "topic": "lists",
     "difficulty": "medium",
@@ -688,6 +774,92 @@
     }
   },
   {
+    "id": "lists-medium-3",
+    "topic": "lists",
+    "difficulty": "medium",
+    "description": "Replaces each number with the total so far",
+    "wrongDescriptions": [
+      "Replaces each number with the largest so far",
+      "Replaces each number with the average so far",
+      "Replaces each number with its change from the last one"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    result = []\n    current = 0\n    for n in nums:\n        current += n\n        result.append(current)\n    return result",
+        "call": "f([3, 1, 4])",
+        "answer": "[3, 4, 8]"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  const result = [];\n  let current = 0;\n  for (const n of nums) {\n    current += n;\n    result.push(current);\n  }\n  return result;\n}",
+        "call": "f([3, 1, 4])",
+        "answer": "[3,4,8]"
+      },
+      "go": {
+        "code": "func f(nums []int) []int {\n\tresult := []int{}\n\tcurrent := 0\n\tfor _, n := range nums {\n\t\tcurrent += n\n\t\tresult = append(result, current)\n\t}\n\treturn result\n}",
+        "call": "f([]int{3, 1, 4})",
+        "answer": "[3,4,8]"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    let mut current = 0;\n    for &n in nums {\n        current += n;\n        result.push(current);\n    }\n    result\n}",
+        "call": "f(&[3, 1, 4])",
+        "answer": "[3,4,8]"
+      },
+      "java": {
+        "code": "static List<Integer> f(int[] nums) {\n    List<Integer> result = new ArrayList<>();\n    int current = 0;\n    for (int n : nums) {\n        current += n;\n        result.add(current);\n    }\n    return result;\n}",
+        "call": "f(new int[] {3, 1, 4})",
+        "answer": "[3,4,8]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums) {\n    vector<int> result;\n    int current = 0;\n    for (int n : nums) {\n        current += n;\n        result.push_back(current);\n    }\n    return result;\n}",
+        "call": "f({3, 1, 4})",
+        "answer": "[3,4,8]"
+      }
+    }
+  },
+  {
+    "id": "lists-medium-4",
+    "topic": "lists",
+    "difficulty": "medium",
+    "description": "Moves the zeros to the end, keeping the other numbers in order",
+    "wrongDescriptions": [
+      "Moves the zeros to the front, keeping the other numbers in order",
+      "Removes the zeros, keeping the other numbers in order",
+      "Sorts the numbers from largest to smallest"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    place = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[place], nums[i] = nums[i], nums[place]\n            place += 1\n    return nums",
+        "call": "f([0, 3, 0, 1])",
+        "answer": "[3, 1, 0, 0]"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let place = 0;\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] !== 0) {\n      [nums[place], nums[i]] = [nums[i], nums[place]];\n      place += 1;\n    }\n  }\n  return nums;\n}",
+        "call": "f([0, 3, 0, 1])",
+        "answer": "[3,1,0,0]"
+      },
+      "go": {
+        "code": "func f(nums []int) []int {\n\tplace := 0\n\tfor i := range nums {\n\t\tif nums[i] != 0 {\n\t\t\tnums[place], nums[i] = nums[i], nums[place]\n\t\t\tplace++\n\t\t}\n\t}\n\treturn nums\n}",
+        "call": "f([]int{0, 3, 0, 1})",
+        "answer": "[3,1,0,0]"
+      },
+      "rust": {
+        "code": "fn f(mut nums: Vec<i32>) -> Vec<i32> {\n    let mut place = 0;\n    for i in 0..nums.len() {\n        if nums[i] != 0 {\n            nums.swap(place, i);\n            place += 1;\n        }\n    }\n    nums\n}",
+        "call": "f(vec![0, 3, 0, 1])",
+        "answer": "[3,1,0,0]"
+      },
+      "java": {
+        "code": "static int[] f(int[] nums) {\n    int place = 0;\n    for (int i = 0; i < nums.length; i++) {\n        if (nums[i] != 0) {\n            int temp = nums[place];\n            nums[place] = nums[i];\n            nums[i] = temp;\n            place++;\n        }\n    }\n    return nums;\n}",
+        "call": "f(new int[] {0, 3, 0, 1})",
+        "answer": "[3,1,0,0]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums) {\n    int place = 0;\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] != 0) {\n            swap(nums[place], nums[i]);\n            place++;\n        }\n    }\n    return nums;\n}",
+        "call": "f({0, 3, 0, 1})",
+        "answer": "[3,1,0,0]"
+      }
+    }
+  },
+  {
     "id": "lists-hard-1",
     "topic": "lists",
     "difficulty": "hard",
@@ -770,6 +942,92 @@
         "code": "vector<vector<int>> f(vector<vector<int>> grid) {\n    vector<vector<int>> result;\n    for (int c = 0; c < grid[0].size(); c++) {\n        vector<int> column;\n        for (int r = grid.size() - 1; r >= 0; r--) {\n            column.push_back(grid[r][c]);\n        }\n        result.push_back(column);\n    }\n    return result;\n}",
         "call": "f({{1, 2}, {3, 4}})",
         "answer": "[[3,1],[4,2]]"
+      }
+    }
+  },
+  {
+    "id": "lists-hard-3",
+    "topic": "lists",
+    "difficulty": "hard",
+    "description": "Replaces each number with the product of all the others",
+    "wrongDescriptions": [
+      "Replaces each number with the product of all the numbers",
+      "Replaces each number with the product of those before it",
+      "Replaces each number with the product of its two neighbors"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    result = [1] * len(nums)\n    left = 1\n    for i in range(len(nums)):\n        result[i] = left\n        left *= nums[i]\n    right = 1\n    for i in reversed(range(len(nums))):\n        result[i] *= right\n        right *= nums[i]\n    return result",
+        "call": "f([2, 3, 4])",
+        "answer": "[12, 8, 6]"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  const result = [];\n  let left = 1;\n  for (let i = 0; i < nums.length; i++) {\n    result.push(left);\n    left *= nums[i];\n  }\n  let right = 1;\n  for (let i = nums.length - 1; i >= 0; i--) {\n    result[i] *= right;\n    right *= nums[i];\n  }\n  return result;\n}",
+        "call": "f([2, 3, 4])",
+        "answer": "[12,8,6]"
+      },
+      "go": {
+        "code": "func f(nums []int) []int {\n\tresult := []int{}\n\tleft := 1\n\tfor _, n := range nums {\n\t\tresult = append(result, left)\n\t\tleft *= n\n\t}\n\tright := 1\n\tfor i := len(nums) - 1; i >= 0; i-- {\n\t\tresult[i] *= right\n\t\tright *= nums[i]\n\t}\n\treturn result\n}",
+        "call": "f([]int{2, 3, 4})",
+        "answer": "[12,8,6]"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    let mut left = 1;\n    for &n in nums {\n        result.push(left);\n        left *= n;\n    }\n    let mut right = 1;\n    for i in (0..nums.len()).rev() {\n        result[i] *= right;\n        right *= nums[i];\n    }\n    result\n}",
+        "call": "f(&[2, 3, 4])",
+        "answer": "[12,8,6]"
+      },
+      "java": {
+        "code": "static int[] f(int[] nums) {\n    int[] result = new int[nums.length];\n    int left = 1;\n    for (int i = 0; i < nums.length; i++) {\n        result[i] = left;\n        left *= nums[i];\n    }\n    int right = 1;\n    for (int i = nums.length - 1; i >= 0; i--) {\n        result[i] *= right;\n        right *= nums[i];\n    }\n    return result;\n}",
+        "call": "f(new int[] {2, 3, 4})",
+        "answer": "[12,8,6]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums) {\n    vector<int> result;\n    int left = 1;\n    for (int n : nums) {\n        result.push_back(left);\n        left *= n;\n    }\n    int right = 1;\n    for (int i = nums.size() - 1; i >= 0; i--) {\n        result[i] *= right;\n        right *= nums[i];\n    }\n    return result;\n}",
+        "call": "f({2, 3, 4})",
+        "answer": "[12,8,6]"
+      }
+    }
+  },
+  {
+    "id": "lists-hard-4",
+    "topic": "lists",
+    "difficulty": "hard",
+    "description": "Finds where to insert target so a sorted list stays sorted",
+    "wrongDescriptions": [
+      "Finds the position of target in a sorted list, or -1 if missing",
+      "Finds the number in a sorted list that is closest to target",
+      "Counts how many times target appears in a sorted list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums, target):\n    left, right = 0, len(nums)\n    while left < right:\n        mid = (left + right) // 2\n        if nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid\n    return left",
+        "call": "f([1, 3, 5, 7], 4)",
+        "answer": "2"
+      },
+      "javascript": {
+        "code": "function f(nums, target) {\n  let left = 0;\n  let right = nums.length;\n  while (left < right) {\n    const mid = Math.floor((left + right) / 2);\n    if (nums[mid] < target) {\n      left = mid + 1;\n    } else {\n      right = mid;\n    }\n  }\n  return left;\n}",
+        "call": "f([1, 3, 5, 7], 4)",
+        "answer": "2"
+      },
+      "go": {
+        "code": "func f(nums []int, target int) int {\n\tleft, right := 0, len(nums)\n\tfor left < right {\n\t\tmid := (left + right) / 2\n\t\tif nums[mid] < target {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid\n\t\t}\n\t}\n\treturn left\n}",
+        "call": "f([]int{1, 3, 5, 7}, 4)",
+        "answer": "2"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32], target: i32) -> usize {\n    let mut left = 0;\n    let mut right = nums.len();\n    while left < right {\n        let mid = (left + right) / 2;\n        if nums[mid] < target {\n            left = mid + 1;\n        } else {\n            right = mid;\n        }\n    }\n    left\n}",
+        "call": "f(&[1, 3, 5, 7], 4)",
+        "answer": "2"
+      },
+      "java": {
+        "code": "static int f(int[] nums, int target) {\n    int left = 0;\n    int right = nums.length;\n    while (left < right) {\n        int mid = (left + right) / 2;\n        if (nums[mid] < target) {\n            left = mid + 1;\n        } else {\n            right = mid;\n        }\n    }\n    return left;\n}",
+        "call": "f(new int[] {1, 3, 5, 7}, 4)",
+        "answer": "2"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums, int target) {\n    int left = 0;\n    int right = nums.size();\n    while (left < right) {\n        int mid = (left + right) / 2;\n        if (nums[mid] < target) {\n            left = mid + 1;\n        } else {\n            right = mid;\n        }\n    }\n    return left;\n}",
+        "call": "f({1, 3, 5, 7}, 4)",
+        "answer": "2"
       }
     }
   },
