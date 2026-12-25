@@ -1,0 +1,1292 @@
+[
+  {
+    "id": "strings-easy-1",
+    "topic": "strings",
+    "difficulty": "easy",
+    "description": "Reverses the string",
+    "wrongDescriptions": [
+      "Returns an unchanged copy of the string",
+      "Sorts the characters alphabetically",
+      "Removes repeated characters"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    result = ''\n    for ch in text:\n        result = ch + result\n    return result",
+        "call": "f('code')",
+        "answer": "'edoc'"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let result = '';\n  for (const ch of text) {\n    result = ch + result;\n  }\n  return result;\n}",
+        "call": "f('code')",
+        "answer": "\"edoc\""
+      },
+      "go": {
+        "code": "func f(text string) string {\n\tresult := \"\"\n\tfor _, ch := range text {\n\t\tresult = string(ch) + result\n\t}\n\treturn result\n}",
+        "call": "f(\"code\")",
+        "answer": "\"edoc\""
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> String {\n    let mut result = String::new();\n    for ch in text.chars() {\n        result.insert(0, ch);\n    }\n    result\n}",
+        "call": "f(\"code\")",
+        "answer": "\"edoc\""
+      },
+      "java": {
+        "code": "static String f(String text) {\n    String result = \"\";\n    for (char ch : text.toCharArray()) {\n        result = ch + result;\n    }\n    return result;\n}",
+        "call": "f(\"code\")",
+        "answer": "\"edoc\""
+      },
+      "cpp": {
+        "code": "string f(string text) {\n    string result = \"\";\n    for (char ch : text) {\n        result = ch + result;\n    }\n    return result;\n}",
+        "call": "f(\"code\")",
+        "answer": "\"edoc\""
+      }
+    }
+  },
+  {
+    "id": "strings-easy-2",
+    "topic": "strings",
+    "difficulty": "easy",
+    "description": "Counts the lowercase vowels",
+    "wrongDescriptions": [
+      "Counts the lowercase consonants",
+      "Counts how many different vowels appear",
+      "Finds the position of the first vowel"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    count = 0\n    for ch in text:\n        if ch in 'aeiou':\n            count += 1\n    return count",
+        "call": "f('banana')",
+        "answer": "3"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let count = 0;\n  for (const ch of text) {\n    if ('aeiou'.includes(ch)) {\n      count += 1;\n    }\n  }\n  return count;\n}",
+        "call": "f('banana')",
+        "answer": "3"
+      },
+      "go": {
+        "code": "func f(text string) int {\n\tcount := 0\n\tfor _, ch := range text {\n\t\tif strings.ContainsRune(\"aeiou\", ch) {\n\t\t\tcount++\n\t\t}\n\t}\n\treturn count\n}",
+        "call": "f(\"banana\")",
+        "answer": "3"
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> i32 {\n    let mut count = 0;\n    for ch in text.chars() {\n        if \"aeiou\".contains(ch) {\n            count += 1;\n        }\n    }\n    count\n}",
+        "call": "f(\"banana\")",
+        "answer": "3"
+      },
+      "java": {
+        "code": "static int f(String text) {\n    int count = 0;\n    for (char ch : text.toCharArray()) {\n        if (\"aeiou\".indexOf(ch) >= 0) {\n            count++;\n        }\n    }\n    return count;\n}",
+        "call": "f(\"banana\")",
+        "answer": "3"
+      },
+      "cpp": {
+        "code": "int f(string text) {\n    int count = 0;\n    for (char ch : text) {\n        if (string(\"aeiou\").find(ch) != string::npos) {\n            count++;\n        }\n    }\n    return count;\n}",
+        "call": "f(\"banana\")",
+        "answer": "3"
+      }
+    }
+  },
+  {
+    "id": "strings-medium-1",
+    "topic": "strings",
+    "difficulty": "medium",
+    "description": "Checks whether the text reads the same backwards",
+    "wrongDescriptions": [
+      "Checks whether every character is the same",
+      "Checks only whether the first and last characters match",
+      "Checks whether any two neighboring characters match"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    left = 0\n    right = len(text) - 1\n    while left < right:\n        if text[left] != text[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+        "call": "f('level')",
+        "answer": "True"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let left = 0;\n  let right = text.length - 1;\n  while (left < right) {\n    if (text[left] !== text[right]) {\n      return false;\n    }\n    left += 1;\n    right -= 1;\n  }\n  return true;\n}",
+        "call": "f('level')",
+        "answer": "true"
+      },
+      "go": {
+        "code": "func f(text string) bool {\n\tleft, right := 0, len(text)-1\n\tfor left < right {\n\t\tif text[left] != text[right] {\n\t\t\treturn false\n\t\t}\n\t\tleft++\n\t\tright--\n\t}\n\treturn true\n}",
+        "call": "f(\"level\")",
+        "answer": "true"
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> bool {\n    let chars: Vec<char> = text.chars().collect();\n    let mut left = 0;\n    let mut right = chars.len().saturating_sub(1);\n    while left < right {\n        if chars[left] != chars[right] {\n            return false;\n        }\n        left += 1;\n        right -= 1;\n    }\n    true\n}",
+        "call": "f(\"level\")",
+        "answer": "true"
+      },
+      "java": {
+        "code": "static boolean f(String text) {\n    int left = 0;\n    int right = text.length() - 1;\n    while (left < right) {\n        if (text.charAt(left) != text.charAt(right)) {\n            return false;\n        }\n        left++;\n        right--;\n    }\n    return true;\n}",
+        "call": "f(\"level\")",
+        "answer": "true"
+      },
+      "cpp": {
+        "code": "bool f(string text) {\n    int left = 0;\n    int right = text.size() - 1;\n    while (left < right) {\n        if (text[left] != text[right]) {\n            return false;\n        }\n        left++;\n        right--;\n    }\n    return true;\n}",
+        "call": "f(\"level\")",
+        "answer": "true"
+      }
+    }
+  },
+  {
+    "id": "strings-medium-2",
+    "topic": "strings",
+    "difficulty": "medium",
+    "description": "Builds an acronym from the words",
+    "wrongDescriptions": [
+      "Capitalizes the first letter of each word",
+      "Keeps only the capital letters",
+      "Joins the words together without spaces"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    result = ''\n    for word in text.split():\n        result += word[0].upper()\n    return result",
+        "call": "f('read more code')",
+        "answer": "'RMC'"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let result = '';\n  for (const word of text.split(' ')) {\n    result += word[0].toUpperCase();\n  }\n  return result;\n}",
+        "call": "f('read more code')",
+        "answer": "\"RMC\""
+      },
+      "go": {
+        "code": "func f(text string) string {\n\tresult := \"\"\n\tfor _, word := range strings.Fields(text) {\n\t\tresult += strings.ToUpper(word[:1])\n\t}\n\treturn result\n}",
+        "call": "f(\"read more code\")",
+        "answer": "\"RMC\""
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> String {\n    let mut result = String::new();\n    for word in text.split_whitespace() {\n        result += &word[..1].to_uppercase();\n    }\n    result\n}",
+        "call": "f(\"read more code\")",
+        "answer": "\"RMC\""
+      },
+      "java": {
+        "code": "static String f(String text) {\n    String result = \"\";\n    for (String word : text.split(\" \")) {\n        result += Character.toUpperCase(word.charAt(0));\n    }\n    return result;\n}",
+        "call": "f(\"read more code\")",
+        "answer": "\"RMC\""
+      },
+      "cpp": {
+        "code": "string f(string text) {\n    string result = \"\";\n    stringstream words(text);\n    string word;\n    while (words >> word) {\n        result += toupper(word[0]);\n    }\n    return result;\n}",
+        "call": "f(\"read more code\")",
+        "answer": "\"RMC\""
+      }
+    }
+  },
+  {
+    "id": "strings-hard-1",
+    "topic": "strings",
+    "difficulty": "hard",
+    "description": "Writes each run of a character as the character and its run length",
+    "wrongDescriptions": [
+      "Writes each different character once, with its total count",
+      "Shortens each run of a character to a single character",
+      "Writes each character followed by its position"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    result = ''\n    i = 0\n    while i < len(text):\n        j = i\n        while j < len(text) and text[j] == text[i]:\n            j += 1\n        result += text[i] + str(j - i)\n        i = j\n    return result",
+        "call": "f('aabccca')",
+        "answer": "'a2b1c3a1'"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let result = '';\n  let i = 0;\n  while (i < text.length) {\n    let j = i;\n    while (text[j] === text[i]) {\n      j += 1;\n    }\n    result += text[i] + (j - i);\n    i = j;\n  }\n  return result;\n}",
+        "call": "f('aabccca')",
+        "answer": "\"a2b1c3a1\""
+      },
+      "go": {
+        "code": "func f(text string) string {\n\tresult := \"\"\n\ti := 0\n\tfor i < len(text) {\n\t\tj := i\n\t\tfor j < len(text) && text[j] == text[i] {\n\t\t\tj++\n\t\t}\n\t\tresult += fmt.Sprintf(\"%c%d\", text[i], j-i)\n\t\ti = j\n\t}\n\treturn result\n}",
+        "call": "f(\"aabccca\")",
+        "answer": "\"a2b1c3a1\""
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> String {\n    let chars: Vec<char> = text.chars().collect();\n    let mut result = String::new();\n    let mut i = 0;\n    while i < chars.len() {\n        let mut j = i;\n        while j < chars.len() && chars[j] == chars[i] {\n            j += 1;\n        }\n        result += &format!(\"{}{}\", chars[i], j - i);\n        i = j;\n    }\n    result\n}",
+        "call": "f(\"aabccca\")",
+        "answer": "\"a2b1c3a1\""
+      },
+      "java": {
+        "code": "static String f(String text) {\n    String result = \"\";\n    int i = 0;\n    while (i < text.length()) {\n        int j = i;\n        while (j < text.length() && text.charAt(j) == text.charAt(i)) {\n            j++;\n        }\n        result = result + text.charAt(i) + (j - i);\n        i = j;\n    }\n    return result;\n}",
+        "call": "f(\"aabccca\")",
+        "answer": "\"a2b1c3a1\""
+      },
+      "cpp": {
+        "code": "string f(string text) {\n    string result = \"\";\n    int i = 0;\n    while (i < text.size()) {\n        int j = i;\n        while (j < text.size() && text[j] == text[i]) {\n            j++;\n        }\n        result += text[i] + to_string(j - i);\n        i = j;\n    }\n    return result;\n}",
+        "call": "f(\"aabccca\")",
+        "answer": "\"a2b1c3a1\""
+      }
+    }
+  },
+  {
+    "id": "strings-hard-2",
+    "topic": "strings",
+    "difficulty": "hard",
+    "description": "Finds the length of the longest stretch with no repeated character",
+    "wrongDescriptions": [
+      "Finds the length of the longest run of a single character",
+      "Counts how many different characters appear in the text",
+      "Finds the largest distance between two equal characters"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    start = 0\n    best = 0\n    seen = {}\n    for i, ch in enumerate(text):\n        if ch in seen and seen[ch] >= start:\n            start = seen[ch] + 1\n        seen[ch] = i\n        best = max(best, i - start + 1)\n    return best",
+        "call": "f('abcabbd')",
+        "answer": "3"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  let start = 0;\n  let best = 0;\n  const seen = {};\n  for (let i = 0; i < text.length; i++) {\n    if (seen[text[i]] >= start) {\n      start = seen[text[i]] + 1;\n    }\n    seen[text[i]] = i;\n    best = Math.max(best, i - start + 1);\n  }\n  return best;\n}",
+        "call": "f('abcabbd')",
+        "answer": "3"
+      },
+      "go": {
+        "code": "func f(text string) int {\n\tstart, best := 0, 0\n\tseen := map[rune]int{}\n\tfor i, ch := range text {\n\t\tif last, ok := seen[ch]; ok && last >= start {\n\t\t\tstart = last + 1\n\t\t}\n\t\tseen[ch] = i\n\t\tbest = max(best, i-start+1)\n\t}\n\treturn best\n}",
+        "call": "f(\"abcabbd\")",
+        "answer": "3"
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> usize {\n    let mut start: usize = 0;\n    let mut best: usize = 0;\n    let mut seen = HashMap::new();\n    for (i, ch) in text.chars().enumerate() {\n        if let Some(last) = seen.insert(ch, i) {\n            start = start.max(last + 1);\n        }\n        best = best.max(i - start + 1);\n    }\n    best\n}",
+        "call": "f(\"abcabbd\")",
+        "answer": "3"
+      },
+      "java": {
+        "code": "static int f(String text) {\n    int start = 0;\n    int best = 0;\n    Map<Character, Integer> seen = new HashMap<>();\n    for (int i = 0; i < text.length(); i++) {\n        Integer last = seen.put(text.charAt(i), i);\n        if (last != null && last >= start) {\n            start = last + 1;\n        }\n        best = Math.max(best, i - start + 1);\n    }\n    return best;\n}",
+        "call": "f(\"abcabbd\")",
+        "answer": "3"
+      },
+      "cpp": {
+        "code": "int f(string text) {\n    int start = 0;\n    int best = 0;\n    unordered_map<char, int> seen;\n    for (int i = 0; i < text.size(); i++) {\n        if (seen.contains(text[i]) && seen[text[i]] >= start) {\n            start = seen[text[i]] + 1;\n        }\n        seen[text[i]] = i;\n        best = max(best, i - start + 1);\n    }\n    return best;\n}",
+        "call": "f(\"abcabbd\")",
+        "answer": "3"
+      }
+    }
+  },
+  {
+    "id": "lists-easy-1",
+    "topic": "lists",
+    "difficulty": "easy",
+    "description": "Keeps only the even numbers",
+    "wrongDescriptions": [
+      "Keeps only the odd numbers",
+      "Keeps the numbers at even positions",
+      "Divides each number by 2"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    result = []\n    for n in nums:\n        if n % 2 == 0:\n            result.append(n)\n    return result",
+        "call": "f([3, 4, 7, 10])",
+        "answer": "[4, 10]"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  const result = [];\n  for (const n of nums) {\n    if (n % 2 === 0) {\n      result.push(n);\n    }\n  }\n  return result;\n}",
+        "call": "f([3, 4, 7, 10])",
+        "answer": "[4,10]"
+      },
+      "go": {
+        "code": "func f(nums []int) []int {\n\tresult := []int{}\n\tfor _, n := range nums {\n\t\tif n%2 == 0 {\n\t\t\tresult = append(result, n)\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f([]int{3, 4, 7, 10})",
+        "answer": "[4,10]"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    for &n in nums {\n        if n % 2 == 0 {\n            result.push(n);\n        }\n    }\n    result\n}",
+        "call": "f(&[3, 4, 7, 10])",
+        "answer": "[4,10]"
+      },
+      "java": {
+        "code": "static List<Integer> f(int[] nums) {\n    List<Integer> result = new ArrayList<>();\n    for (int n : nums) {\n        if (n % 2 == 0) {\n            result.add(n);\n        }\n    }\n    return result;\n}",
+        "call": "f(new int[] {3, 4, 7, 10})",
+        "answer": "[4,10]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums) {\n    vector<int> result;\n    for (int n : nums) {\n        if (n % 2 == 0) {\n            result.push_back(n);\n        }\n    }\n    return result;\n}",
+        "call": "f({3, 4, 7, 10})",
+        "answer": "[4,10]"
+      }
+    }
+  },
+  {
+    "id": "lists-easy-2",
+    "topic": "lists",
+    "difficulty": "easy",
+    "description": "Removes duplicates, keeping the first of each item",
+    "wrongDescriptions": [
+      "Keeps only the items that appear exactly once",
+      "Keeps only the items that appear more than once",
+      "Removes duplicates only when they are side by side"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items):\n    result = []\n    for item in items:\n        if item not in result:\n            result.append(item)\n    return result",
+        "call": "f([2, 1, 2, 3, 1])",
+        "answer": "[2, 1, 3]"
+      },
+      "javascript": {
+        "code": "function f(items) {\n  const result = [];\n  for (const item of items) {\n    if (!result.includes(item)) {\n      result.push(item);\n    }\n  }\n  return result;\n}",
+        "call": "f([2, 1, 2, 3, 1])",
+        "answer": "[2,1,3]"
+      },
+      "go": {
+        "code": "func f(items []int) []int {\n\tresult := []int{}\n\tfor _, item := range items {\n\t\tif !slices.Contains(result, item) {\n\t\t\tresult = append(result, item)\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f([]int{2, 1, 2, 3, 1})",
+        "answer": "[2,1,3]"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    for &item in items {\n        if !result.contains(&item) {\n            result.push(item);\n        }\n    }\n    result\n}",
+        "call": "f(&[2, 1, 2, 3, 1])",
+        "answer": "[2,1,3]"
+      },
+      "java": {
+        "code": "static List<Integer> f(int[] items) {\n    List<Integer> result = new ArrayList<>();\n    for (int item : items) {\n        if (!result.contains(item)) {\n            result.add(item);\n        }\n    }\n    return result;\n}",
+        "call": "f(new int[] {2, 1, 2, 3, 1})",
+        "answer": "[2,1,3]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> items) {\n    vector<int> result;\n    for (int item : items) {\n        if (find(result.begin(), result.end(), item) == result.end()) {\n            result.push_back(item);\n        }\n    }\n    return result;\n}",
+        "call": "f({2, 1, 2, 3, 1})",
+        "answer": "[2,1,3]"
+      }
+    }
+  },
+  {
+    "id": "lists-medium-1",
+    "topic": "lists",
+    "difficulty": "medium",
+    "description": "Splits the list into back-to-back groups of a given size",
+    "wrongDescriptions": [
+      "Splits the list into a given number of groups",
+      "Returns every overlapping window of a given size",
+      "Keeps only the first item of each group"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items, size):\n    groups = []\n    for i in range(0, len(items), size):\n        groups.append(items[i:i + size])\n    return groups",
+        "call": "f([1, 2, 3, 4, 5], 2)",
+        "answer": "[[1, 2], [3, 4], [5]]"
+      },
+      "javascript": {
+        "code": "function f(items, size) {\n  const groups = [];\n  for (let i = 0; i < items.length; i += size) {\n    groups.push(items.slice(i, i + size));\n  }\n  return groups;\n}",
+        "call": "f([1, 2, 3, 4, 5], 2)",
+        "answer": "[[1,2],[3,4],[5]]"
+      },
+      "go": {
+        "code": "func f(items []int, size int) [][]int {\n\tgroups := [][]int{}\n\tfor i := 0; i < len(items); i += size {\n\t\tend := min(i+size, len(items))\n\t\tgroups = append(groups, items[i:end])\n\t}\n\treturn groups\n}",
+        "call": "f([]int{1, 2, 3, 4, 5}, 2)",
+        "answer": "[[1,2],[3,4],[5]]"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32], size: usize) -> Vec<Vec<i32>> {\n    let mut groups = vec![];\n    for start in (0..items.len()).step_by(size) {\n        let end = (start + size).min(items.len());\n        groups.push(items[start..end].to_vec());\n    }\n    groups\n}",
+        "call": "f(&[1, 2, 3, 4, 5], 2)",
+        "answer": "[[1,2],[3,4],[5]]"
+      },
+      "java": {
+        "code": "static List<List<Integer>> f(List<Integer> items, int size) {\n    List<List<Integer>> groups = new ArrayList<>();\n    for (int i = 0; i < items.size(); i += size) {\n        int end = Math.min(i + size, items.size());\n        groups.add(items.subList(i, end));\n    }\n    return groups;\n}",
+        "call": "f(List.of(1, 2, 3, 4, 5), 2)",
+        "answer": "[[1,2],[3,4],[5]]"
+      },
+      "cpp": {
+        "code": "vector<vector<int>> f(vector<int> items, int size) {\n    vector<vector<int>> groups;\n    for (int i = 0; i < items.size(); i += size) {\n        int end = min(i + size, (int)items.size());\n        groups.push_back(vector<int>(items.begin() + i, items.begin() + end));\n    }\n    return groups;\n}",
+        "call": "f({1, 2, 3, 4, 5}, 2)",
+        "answer": "[[1,2],[3,4],[5]]"
+      }
+    }
+  },
+  {
+    "id": "lists-medium-2",
+    "topic": "lists",
+    "difficulty": "medium",
+    "description": "Moves the last k items to the front",
+    "wrongDescriptions": [
+      "Moves the first k items to the end",
+      "Reverses the last k items",
+      "Removes the last k items"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items, k):\n    k = k % len(items)\n    return items[-k:] + items[:-k]",
+        "call": "f([1, 2, 3, 4, 5], 2)",
+        "answer": "[4, 5, 1, 2, 3]"
+      },
+      "javascript": {
+        "code": "function f(items, k) {\n  const split = items.length - (k % items.length);\n  return [...items.slice(split), ...items.slice(0, split)];\n}",
+        "call": "f([1, 2, 3, 4, 5], 2)",
+        "answer": "[4,5,1,2,3]"
+      },
+      "go": {
+        "code": "func f(items []int, k int) []int {\n\tsplit := len(items) - k%len(items)\n\treturn slices.Concat(items[split:], items[:split])\n}",
+        "call": "f([]int{1, 2, 3, 4, 5}, 2)",
+        "answer": "[4,5,1,2,3]"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32], k: usize) -> Vec<i32> {\n    let split = items.len() - k % items.len();\n    [&items[split..], &items[..split]].concat()\n}",
+        "call": "f(&[1, 2, 3, 4, 5], 2)",
+        "answer": "[4,5,1,2,3]"
+      },
+      "java": {
+        "code": "static List<Integer> f(List<Integer> items, int k) {\n    int split = items.size() - k % items.size();\n    List<Integer> result = new ArrayList<>(items.subList(split, items.size()));\n    result.addAll(items.subList(0, split));\n    return result;\n}",
+        "call": "f(List.of(1, 2, 3, 4, 5), 2)",
+        "answer": "[4,5,1,2,3]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> items, int k) {\n    int split = items.size() - k % items.size();\n    vector<int> result(items.begin() + split, items.end());\n    result.insert(result.end(), items.begin(), items.begin() + split);\n    return result;\n}",
+        "call": "f({1, 2, 3, 4, 5}, 2)",
+        "answer": "[4,5,1,2,3]"
+      }
+    }
+  },
+  {
+    "id": "lists-hard-1",
+    "topic": "lists",
+    "difficulty": "hard",
+    "description": "Merges two sorted lists into one sorted list",
+    "wrongDescriptions": [
+      "Returns the items that two sorted lists share",
+      "Alternates between items from the two lists",
+      "Keeps the smaller of the two items at each position"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    return result + a[i:] + b[j:]",
+        "call": "f([1, 4, 6], [2, 3])",
+        "answer": "[1, 2, 3, 4, 6]"
+      },
+      "javascript": {
+        "code": "function f(a, b) {\n  const result = [];\n  let i = 0;\n  let j = 0;\n  while (i < a.length && j < b.length) {\n    if (a[i] <= b[j]) {\n      result.push(a[i++]);\n    } else {\n      result.push(b[j++]);\n    }\n  }\n  return [...result, ...a.slice(i), ...b.slice(j)];\n}",
+        "call": "f([1, 4, 6], [2, 3])",
+        "answer": "[1,2,3,4,6]"
+      },
+      "go": {
+        "code": "func f(a, b []int) []int {\n\tresult := []int{}\n\ti, j := 0, 0\n\tfor i < len(a) && j < len(b) {\n\t\tif a[i] <= b[j] {\n\t\t\tresult = append(result, a[i])\n\t\t\ti++\n\t\t} else {\n\t\t\tresult = append(result, b[j])\n\t\t\tj++\n\t\t}\n\t}\n\treturn slices.Concat(result, a[i:], b[j:])\n}",
+        "call": "f([]int{1, 4, 6}, []int{2, 3})",
+        "answer": "[1,2,3,4,6]"
+      },
+      "rust": {
+        "code": "fn f(a: &[i32], b: &[i32]) -> Vec<i32> {\n    let mut result = vec![];\n    let (mut i, mut j) = (0, 0);\n    while i < a.len() && j < b.len() {\n        if a[i] <= b[j] {\n            result.push(a[i]);\n            i += 1;\n        } else {\n            result.push(b[j]);\n            j += 1;\n        }\n    }\n    [&result[..], &a[i..], &b[j..]].concat()\n}",
+        "call": "f(&[1, 4, 6], &[2, 3])",
+        "answer": "[1,2,3,4,6]"
+      },
+      "java": {
+        "code": "static List<Integer> f(List<Integer> a, List<Integer> b) {\n    List<Integer> result = new ArrayList<>();\n    int i = 0;\n    int j = 0;\n    while (i < a.size() && j < b.size()) {\n        if (a.get(i) <= b.get(j)) {\n            result.add(a.get(i++));\n        } else {\n            result.add(b.get(j++));\n        }\n    }\n    result.addAll(a.subList(i, a.size()));\n    result.addAll(b.subList(j, b.size()));\n    return result;\n}",
+        "call": "f(List.of(1, 4, 6), List.of(2, 3))",
+        "answer": "[1,2,3,4,6]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> a, vector<int> b) {\n    vector<int> result;\n    int i = 0;\n    int j = 0;\n    while (i < a.size() && j < b.size()) {\n        if (a[i] <= b[j]) {\n            result.push_back(a[i++]);\n        } else {\n            result.push_back(b[j++]);\n        }\n    }\n    result.insert(result.end(), a.begin() + i, a.end());\n    result.insert(result.end(), b.begin() + j, b.end());\n    return result;\n}",
+        "call": "f({1, 4, 6}, {2, 3})",
+        "answer": "[1,2,3,4,6]"
+      }
+    }
+  },
+  {
+    "id": "lists-hard-2",
+    "topic": "lists",
+    "difficulty": "hard",
+    "description": "Rotates the grid 90 degrees clockwise",
+    "wrongDescriptions": [
+      "Rotates the grid 90 degrees counterclockwise",
+      "Turns the grid's rows into columns, keeping their order",
+      "Flips the grid upside down"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(grid):\n    result = []\n    for c in range(len(grid[0])):\n        column = []\n        for row in reversed(grid):\n            column.append(row[c])\n        result.append(column)\n    return result",
+        "call": "f([[1, 2], [3, 4]])",
+        "answer": "[[3, 1], [4, 2]]"
+      },
+      "javascript": {
+        "code": "function f(grid) {\n  const result = [];\n  for (let c = 0; c < grid[0].length; c++) {\n    const column = [];\n    for (const row of grid) {\n      column.unshift(row[c]);\n    }\n    result.push(column);\n  }\n  return result;\n}",
+        "call": "f([[1, 2], [3, 4]])",
+        "answer": "[[3,1],[4,2]]"
+      },
+      "go": {
+        "code": "func f(grid [][]int) [][]int {\n\tresult := [][]int{}\n\tfor c := range grid[0] {\n\t\tcolumn := []int{}\n\t\tfor r := len(grid) - 1; r >= 0; r-- {\n\t\t\tcolumn = append(column, grid[r][c])\n\t\t}\n\t\tresult = append(result, column)\n\t}\n\treturn result\n}",
+        "call": "f([][]int{{1, 2}, {3, 4}})",
+        "answer": "[[3,1],[4,2]]"
+      },
+      "rust": {
+        "code": "fn f(grid: &[Vec<i32>]) -> Vec<Vec<i32>> {\n    let mut result = vec![];\n    for c in 0..grid[0].len() {\n        let mut column = vec![];\n        for row in grid.iter().rev() {\n            column.push(row[c]);\n        }\n        result.push(column);\n    }\n    result\n}",
+        "call": "f(&[vec![1, 2], vec![3, 4]])",
+        "answer": "[[3,1],[4,2]]"
+      },
+      "java": {
+        "code": "static int[][] f(int[][] grid) {\n    int rows = grid.length;\n    int cols = grid[0].length;\n    int[][] result = new int[cols][rows];\n    for (int r = 0; r < rows; r++) {\n        for (int c = 0; c < cols; c++) {\n            result[c][rows - 1 - r] = grid[r][c];\n        }\n    }\n    return result;\n}",
+        "call": "f(new int[][] {{1, 2}, {3, 4}})",
+        "answer": "[[3,1],[4,2]]"
+      },
+      "cpp": {
+        "code": "vector<vector<int>> f(vector<vector<int>> grid) {\n    vector<vector<int>> result;\n    for (int c = 0; c < grid[0].size(); c++) {\n        vector<int> column;\n        for (int r = grid.size() - 1; r >= 0; r--) {\n            column.push_back(grid[r][c]);\n        }\n        result.push_back(column);\n    }\n    return result;\n}",
+        "call": "f({{1, 2}, {3, 4}})",
+        "answer": "[[3,1],[4,2]]"
+      }
+    }
+  },
+  {
+    "id": "dicts-easy-1",
+    "topic": "dicts",
+    "difficulty": "easy",
+    "description": "Counts how many times each word appears",
+    "wrongDescriptions": [
+      "Maps each word to its length",
+      "Maps each word to its last position",
+      "Keeps only the words that appear once"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts",
+        "call": "f(['a', 'b', 'a'])",
+        "answer": "{'a': 2, 'b': 1}"
+      },
+      "javascript": {
+        "code": "function f(words) {\n  const counts = {};\n  for (const w of words) {\n    counts[w] = (counts[w] ?? 0) + 1;\n  }\n  return counts;\n}",
+        "call": "f(['a', 'b', 'a'])",
+        "answer": "{\"a\":2,\"b\":1}"
+      },
+      "go": {
+        "code": "func f(words []string) map[string]int {\n\tcounts := map[string]int{}\n\tfor _, w := range words {\n\t\tcounts[w]++\n\t}\n\treturn counts\n}",
+        "call": "f([]string{\"a\", \"b\", \"a\"})",
+        "answer": "{\"a\":2,\"b\":1}"
+      },
+      "rust": {
+        "code": "fn f(words: &[&str]) -> HashMap<String, i32> {\n    let mut counts = HashMap::new();\n    for w in words {\n        *counts.entry(w.to_string()).or_insert(0) += 1;\n    }\n    counts\n}",
+        "call": "f(&[\"a\", \"b\", \"a\"])",
+        "answer": "{\"a\":2,\"b\":1}"
+      },
+      "java": {
+        "code": "static Map<String, Integer> f(String[] words) {\n    Map<String, Integer> counts = new HashMap<>();\n    for (String w : words) {\n        counts.put(w, counts.getOrDefault(w, 0) + 1);\n    }\n    return counts;\n}",
+        "call": "f(new String[] {\"a\", \"b\", \"a\"})",
+        "answer": "{\"a\":2,\"b\":1}"
+      },
+      "cpp": {
+        "code": "map<string, int> f(vector<string> words) {\n    map<string, int> counts;\n    for (string w : words) {\n        counts[w]++;\n    }\n    return counts;\n}",
+        "call": "f({\"a\", \"b\", \"a\"})",
+        "answer": "{\"a\":2,\"b\":1}"
+      }
+    }
+  },
+  {
+    "id": "dicts-easy-2",
+    "topic": "dicts",
+    "difficulty": "easy",
+    "description": "Swaps the keys and values",
+    "wrongDescriptions": [
+      "Makes a copy with the same keys and values",
+      "Reverses the order of the entries",
+      "Groups the keys that share a value"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(d):\n    result = {}\n    for key, value in d.items():\n        result[value] = key\n    return result",
+        "call": "f({'a': 1, 'b': 2})",
+        "answer": "{1: 'a', 2: 'b'}"
+      },
+      "javascript": {
+        "code": "function f(obj) {\n  const result = {};\n  for (const [key, value] of Object.entries(obj)) {\n    result[value] = key;\n  }\n  return result;\n}",
+        "call": "f({ a: 1, b: 2 })",
+        "answer": "{\"1\":\"a\",\"2\":\"b\"}"
+      },
+      "go": {
+        "code": "func f(m map[string]int) map[int]string {\n\tresult := map[int]string{}\n\tfor key, value := range m {\n\t\tresult[value] = key\n\t}\n\treturn result\n}",
+        "call": "f(map[string]int{\"a\": 1, \"b\": 2})",
+        "answer": "{\"1\":\"a\",\"2\":\"b\"}"
+      },
+      "rust": {
+        "code": "fn f(map: HashMap<String, i32>) -> HashMap<i32, String> {\n    let mut result = HashMap::new();\n    for (key, value) in map {\n        result.insert(value, key);\n    }\n    result\n}",
+        "call": "f(HashMap::from([(\"a\".to_string(), 1), (\"b\".to_string(), 2)]))",
+        "answer": "{\"1\":\"a\",\"2\":\"b\"}"
+      },
+      "java": {
+        "code": "static Map<Integer, String> f(Map<String, Integer> map) {\n    Map<Integer, String> result = new HashMap<>();\n    for (String key : map.keySet()) {\n        result.put(map.get(key), key);\n    }\n    return result;\n}",
+        "call": "f(Map.of(\"a\", 1, \"b\", 2))",
+        "answer": "{\"1\":\"a\",\"2\":\"b\"}"
+      },
+      "cpp": {
+        "code": "map<int, string> f(map<string, int> m) {\n    map<int, string> result;\n    for (auto& [key, value] : m) {\n        result[value] = key;\n    }\n    return result;\n}",
+        "call": "f({{\"a\", 1}, {\"b\", 2}})",
+        "answer": "{\"1\":\"a\",\"2\":\"b\"}"
+      }
+    }
+  },
+  {
+    "id": "dicts-medium-1",
+    "topic": "dicts",
+    "difficulty": "medium",
+    "description": "Groups the words by length",
+    "wrongDescriptions": [
+      "Counts how many words have each length",
+      "Maps each word to its length",
+      "Keeps the first word of each length"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(words):\n    groups = {}\n    for word in words:\n        key = len(word)\n        if key not in groups:\n            groups[key] = []\n        groups[key].append(word)\n    return groups",
+        "call": "f(['hi', 'cat', 'go'])",
+        "answer": "{2: ['hi', 'go'], 3: ['cat']}"
+      },
+      "javascript": {
+        "code": "function f(words) {\n  const groups = {};\n  for (const word of words) {\n    const key = word.length;\n    if (!(key in groups)) {\n      groups[key] = [];\n    }\n    groups[key].push(word);\n  }\n  return groups;\n}",
+        "call": "f(['hi', 'cat', 'go'])",
+        "answer": "{\"2\":[\"hi\",\"go\"],\"3\":[\"cat\"]}"
+      },
+      "go": {
+        "code": "func f(words []string) map[int][]string {\n\tgroups := map[int][]string{}\n\tfor _, word := range words {\n\t\tkey := len(word)\n\t\tgroups[key] = append(groups[key], word)\n\t}\n\treturn groups\n}",
+        "call": "f([]string{\"hi\", \"cat\", \"go\"})",
+        "answer": "{\"2\":[\"hi\",\"go\"],\"3\":[\"cat\"]}"
+      },
+      "rust": {
+        "code": "fn f(words: &[&str]) -> HashMap<usize, Vec<String>> {\n    let mut groups = HashMap::new();\n    for word in words {\n        let key = word.len();\n        groups.entry(key).or_insert(vec![]).push(word.to_string());\n    }\n    groups\n}",
+        "call": "f(&[\"hi\", \"cat\", \"go\"])",
+        "answer": "{\"2\":[\"hi\",\"go\"],\"3\":[\"cat\"]}"
+      },
+      "java": {
+        "code": "static Map<Integer, List<String>> f(String[] words) {\n    Map<Integer, List<String>> groups = new HashMap<>();\n    for (String word : words) {\n        int key = word.length();\n        groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);\n    }\n    return groups;\n}",
+        "call": "f(new String[] {\"hi\", \"cat\", \"go\"})",
+        "answer": "{\"2\":[\"hi\",\"go\"],\"3\":[\"cat\"]}"
+      },
+      "cpp": {
+        "code": "map<int, vector<string>> f(vector<string> words) {\n    map<int, vector<string>> groups;\n    for (string word : words) {\n        int key = word.size();\n        groups[key].push_back(word);\n    }\n    return groups;\n}",
+        "call": "f({\"hi\", \"cat\", \"go\"})",
+        "answer": "{\"2\":[\"hi\",\"go\"],\"3\":[\"cat\"]}"
+      }
+    }
+  },
+  {
+    "id": "dicts-medium-2",
+    "topic": "dicts",
+    "difficulty": "medium",
+    "description": "Finds the key with the highest value",
+    "wrongDescriptions": [
+      "Finds the highest value",
+      "Finds the key with the lowest value",
+      "Finds the key that comes last alphabetically"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(scores):\n    result = None\n    for name in scores:\n        if result is None or scores[name] > scores[result]:\n            result = name\n    return result",
+        "call": "f({'ann': 3, 'bo': 7, 'cy': 5})",
+        "answer": "'bo'"
+      },
+      "javascript": {
+        "code": "function f(scores) {\n  let result = null;\n  for (const name in scores) {\n    if (result === null || scores[name] > scores[result]) {\n      result = name;\n    }\n  }\n  return result;\n}",
+        "call": "f({ ann: 3, bo: 7, cy: 5 })",
+        "answer": "\"bo\""
+      },
+      "go": {
+        "code": "func f(scores map[string]int) string {\n\tresult := \"\"\n\tfor name, score := range scores {\n\t\tif result == \"\" || score > scores[result] {\n\t\t\tresult = name\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f(map[string]int{\"ann\": 3, \"bo\": 7, \"cy\": 5})",
+        "answer": "\"bo\""
+      },
+      "rust": {
+        "code": "fn f(scores: &HashMap<&str, i32>) -> String {\n    let mut result = \"\";\n    for name in scores.keys() {\n        if result.is_empty() || scores[name] > scores[result] {\n            result = name;\n        }\n    }\n    result.to_string()\n}",
+        "call": "f(&HashMap::from([(\"ann\", 3), (\"bo\", 7), (\"cy\", 5)]))",
+        "answer": "\"bo\""
+      },
+      "java": {
+        "code": "static String f(Map<String, Integer> scores) {\n    String result = null;\n    for (String name : scores.keySet()) {\n        if (result == null || scores.get(name) > scores.get(result)) {\n            result = name;\n        }\n    }\n    return result;\n}",
+        "call": "f(Map.of(\"ann\", 3, \"bo\", 7, \"cy\", 5))",
+        "answer": "\"bo\""
+      },
+      "cpp": {
+        "code": "string f(map<string, int> scores) {\n    string result = \"\";\n    for (auto& [name, score] : scores) {\n        if (result == \"\" || score > scores[result]) {\n            result = name;\n        }\n    }\n    return result;\n}",
+        "call": "f({{\"ann\", 3}, {\"bo\", 7}, {\"cy\", 5}})",
+        "answer": "\"bo\""
+      }
+    }
+  },
+  {
+    "id": "dicts-hard-1",
+    "topic": "dicts",
+    "difficulty": "hard",
+    "description": "Finds the positions of two numbers that add up to the target",
+    "wrongDescriptions": [
+      "Finds the positions of two numbers that differ by the target",
+      "Finds the first and last positions of the target",
+      "Finds where a run of numbers adding up to the target starts and ends"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i\n    return None",
+        "call": "f([4, 8, 3, 5], 9)",
+        "answer": "[0, 3]"
+      },
+      "javascript": {
+        "code": "function f(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    if (seen.has(target - nums[i])) {\n      return [seen.get(target - nums[i]), i];\n    }\n    seen.set(nums[i], i);\n  }\n  return null;\n}",
+        "call": "f([4, 8, 3, 5], 9)",
+        "answer": "[0,3]"
+      },
+      "go": {
+        "code": "func f(nums []int, target int) []int {\n\tseen := map[int]int{}\n\tfor i, n := range nums {\n\t\tif j, ok := seen[target-n]; ok {\n\t\t\treturn []int{j, i}\n\t\t}\n\t\tseen[n] = i\n\t}\n\treturn nil\n}",
+        "call": "f([]int{4, 8, 3, 5}, 9)",
+        "answer": "[0,3]"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32], target: i32) -> Option<[usize; 2]> {\n    let mut seen = HashMap::new();\n    for (i, &n) in nums.iter().enumerate() {\n        if let Some(&j) = seen.get(&(target - n)) {\n            return Some([j, i]);\n        }\n        seen.insert(n, i);\n    }\n    None\n}",
+        "call": "f(&[4, 8, 3, 5], 9)",
+        "answer": "[0,3]"
+      },
+      "java": {
+        "code": "static int[] f(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        Integer j = seen.get(target - nums[i]);\n        if (j != null) {\n            return new int[] {j, i};\n        }\n        seen.put(nums[i], i);\n    }\n    return null;\n}",
+        "call": "f(new int[] {4, 8, 3, 5}, 9)",
+        "answer": "[0,3]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums, int target) {\n    unordered_map<int, int> seen;\n    for (int i = 0; i < nums.size(); i++) {\n        if (seen.contains(target - nums[i])) {\n            return {seen[target - nums[i]], i};\n        }\n        seen[nums[i]] = i;\n    }\n    return {};\n}",
+        "call": "f({4, 8, 3, 5}, 9)",
+        "answer": "[0,3]"
+      }
+    }
+  },
+  {
+    "id": "dicts-hard-2",
+    "topic": "dicts",
+    "difficulty": "hard",
+    "description": "Finds groups of words that are anagrams of each other",
+    "wrongDescriptions": [
+      "Finds groups of words that start with the same letter",
+      "Finds groups of words that have the same length",
+      "Sorts the letters inside each word"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(words):\n    groups = {}\n    for word in words:\n        key = ''.join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    return [g for g in groups.values() if len(g) > 1]",
+        "call": "f(['tea', 'dog', 'eat'])",
+        "answer": "[['tea', 'eat']]"
+      },
+      "javascript": {
+        "code": "function f(words) {\n  const groups = {};\n  for (const word of words) {\n    const key = [...word].sort().join('');\n    groups[key] = [...(groups[key] ?? []), word];\n  }\n  return Object.values(groups).filter((g) => g.length > 1);\n}",
+        "call": "f(['tea', 'dog', 'eat'])",
+        "answer": "[[\"tea\",\"eat\"]]"
+      },
+      "go": {
+        "code": "func f(words []string) [][]string {\n\tgroups := map[string][]string{}\n\tfor _, word := range words {\n\t\tletters := []byte(word)\n\t\tslices.Sort(letters)\n\t\tkey := string(letters)\n\t\tgroups[key] = append(groups[key], word)\n\t}\n\tmaps.DeleteFunc(groups, func(_ string, g []string) bool { return len(g) == 1 })\n\treturn slices.Collect(maps.Values(groups))\n}",
+        "call": "f([]string{\"tea\", \"dog\", \"eat\"})",
+        "answer": "[[\"tea\",\"eat\"]]"
+      },
+      "rust": {
+        "code": "fn f(words: &[&str]) -> Vec<Vec<String>> {\n    let mut groups: HashMap<Vec<char>, Vec<String>> = HashMap::new();\n    for word in words {\n        let mut key: Vec<char> = word.chars().collect();\n        key.sort();\n        groups.entry(key).or_default().push(word.to_string());\n    }\n    groups.into_values().filter(|g| g.len() > 1).collect()\n}",
+        "call": "f(&[\"tea\", \"dog\", \"eat\"])",
+        "answer": "[[\"tea\",\"eat\"]]"
+      },
+      "java": {
+        "code": "static List<List<String>> f(String[] words) {\n    Map<String, List<String>> groups = new HashMap<>();\n    for (String word : words) {\n        char[] letters = word.toCharArray();\n        Arrays.sort(letters);\n        String key = new String(letters);\n        groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);\n    }\n    return groups.values().stream().filter(g -> g.size() > 1).toList();\n}",
+        "call": "f(new String[] {\"tea\", \"dog\", \"eat\"})",
+        "answer": "[[\"tea\",\"eat\"]]"
+      },
+      "cpp": {
+        "code": "vector<vector<string>> f(vector<string> words) {\n    map<string, vector<string>> groups;\n    for (string word : words) {\n        string key = word;\n        sort(key.begin(), key.end());\n        groups[key].push_back(word);\n    }\n    vector<vector<string>> result;\n    for (auto& [key, group] : groups) {\n        if (group.size() > 1) {\n            result.push_back(group);\n        }\n    }\n    return result;\n}",
+        "call": "f({\"tea\", \"dog\", \"eat\"})",
+        "answer": "[[\"tea\",\"eat\"]]"
+      }
+    }
+  },
+  {
+    "id": "loops-easy-1",
+    "topic": "loops",
+    "difficulty": "easy",
+    "description": "Adds up the whole numbers from 1 to n",
+    "wrongDescriptions": [
+      "Multiplies the whole numbers from 1 to n",
+      "Adds up the whole numbers from 1 to n - 1",
+      "Counts the even numbers from 1 to n"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total",
+        "call": "f(4)",
+        "answer": "10"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    total += i;\n  }\n  return total;\n}",
+        "call": "f(4)",
+        "answer": "10"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\ttotal := 0\n\tfor i := 1; i <= n; i++ {\n\t\ttotal += i\n\t}\n\treturn total\n}",
+        "call": "f(4)",
+        "answer": "10"
+      },
+      "rust": {
+        "code": "fn f(n: i32) -> i32 {\n    let mut total = 0;\n    for i in 1..=n {\n        total += i;\n    }\n    total\n}",
+        "call": "f(4)",
+        "answer": "10"
+      },
+      "java": {
+        "code": "static int f(int n) {\n    int total = 0;\n    for (int i = 1; i <= n; i++) {\n        total += i;\n    }\n    return total;\n}",
+        "call": "f(4)",
+        "answer": "10"
+      },
+      "cpp": {
+        "code": "int f(int n) {\n    int total = 0;\n    for (int i = 1; i <= n; i++) {\n        total += i;\n    }\n    return total;\n}",
+        "call": "f(4)",
+        "answer": "10"
+      }
+    }
+  },
+  {
+    "id": "loops-easy-2",
+    "topic": "loops",
+    "difficulty": "easy",
+    "description": "Finds the smallest number",
+    "wrongDescriptions": [
+      "Finds the largest number",
+      "Finds the position of the smallest number",
+      "Returns the last number"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    result = nums[0]\n    for n in nums:\n        if n < result:\n            result = n\n    return result",
+        "call": "f([4, 2, 9])",
+        "answer": "2"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let result = nums[0];\n  for (const n of nums) {\n    if (n < result) {\n      result = n;\n    }\n  }\n  return result;\n}",
+        "call": "f([4, 2, 9])",
+        "answer": "2"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tresult := nums[0]\n\tfor _, n := range nums {\n\t\tif n < result {\n\t\t\tresult = n\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f([]int{4, 2, 9})",
+        "answer": "2"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    let mut result = nums[0];\n    for &n in nums {\n        if n < result {\n            result = n;\n        }\n    }\n    result\n}",
+        "call": "f(&[4, 2, 9])",
+        "answer": "2"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    int result = nums[0];\n    for (int n : nums) {\n        if (n < result) {\n            result = n;\n        }\n    }\n    return result;\n}",
+        "call": "f(new int[] {4, 2, 9})",
+        "answer": "2"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    int result = nums[0];\n    for (int n : nums) {\n        if (n < result) {\n            result = n;\n        }\n    }\n    return result;\n}",
+        "call": "f({4, 2, 9})",
+        "answer": "2"
+      }
+    }
+  },
+  {
+    "id": "loops-medium-1",
+    "topic": "loops",
+    "difficulty": "medium",
+    "description": "Finds the length of the longest run of positive numbers",
+    "wrongDescriptions": [
+      "Counts all the positive numbers",
+      "Finds the largest sum of a run of positive numbers",
+      "Finds the length of the last run of positive numbers"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    best = 0\n    streak = 0\n    for n in nums:\n        if n > 0:\n            streak += 1\n            best = max(best, streak)\n        else:\n            streak = 0\n    return best",
+        "call": "f([3, 1, -2, 5, 4, 6, 0, 8])",
+        "answer": "3"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let best = 0;\n  let streak = 0;\n  for (const n of nums) {\n    if (n > 0) {\n      streak += 1;\n      best = Math.max(best, streak);\n    } else {\n      streak = 0;\n    }\n  }\n  return best;\n}",
+        "call": "f([3, 1, -2, 5, 4, 6, 0, 8])",
+        "answer": "3"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tbest, streak := 0, 0\n\tfor _, n := range nums {\n\t\tif n > 0 {\n\t\t\tstreak++\n\t\t\tbest = max(best, streak)\n\t\t} else {\n\t\t\tstreak = 0\n\t\t}\n\t}\n\treturn best\n}",
+        "call": "f([]int{3, 1, -2, 5, 4, 6, 0, 8})",
+        "answer": "3"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    let mut best: i32 = 0;\n    let mut streak = 0;\n    for &n in nums {\n        if n > 0 {\n            streak += 1;\n            best = best.max(streak);\n        } else {\n            streak = 0;\n        }\n    }\n    best\n}",
+        "call": "f(&[3, 1, -2, 5, 4, 6, 0, 8])",
+        "answer": "3"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    int best = 0;\n    int streak = 0;\n    for (int n : nums) {\n        if (n > 0) {\n            streak++;\n            best = Math.max(best, streak);\n        } else {\n            streak = 0;\n        }\n    }\n    return best;\n}",
+        "call": "f(new int[] {3, 1, -2, 5, 4, 6, 0, 8})",
+        "answer": "3"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    int best = 0;\n    int streak = 0;\n    for (int n : nums) {\n        if (n > 0) {\n            streak++;\n            best = max(best, streak);\n        } else {\n            streak = 0;\n        }\n    }\n    return best;\n}",
+        "call": "f({3, 1, -2, 5, 4, 6, 0, 8})",
+        "answer": "3"
+      }
+    }
+  },
+  {
+    "id": "loops-medium-2",
+    "topic": "loops",
+    "difficulty": "medium",
+    "description": "Adds up the digits of a positive number",
+    "wrongDescriptions": [
+      "Counts the digits of a positive number",
+      "Reverses the digits of a positive number",
+      "Finds the largest digit of a positive number"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total",
+        "call": "f(407)",
+        "answer": "11"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  let total = 0;\n  while (n > 0) {\n    total += n % 10;\n    n = Math.floor(n / 10);\n  }\n  return total;\n}",
+        "call": "f(407)",
+        "answer": "11"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\ttotal := 0\n\tfor n > 0 {\n\t\ttotal += n % 10\n\t\tn /= 10\n\t}\n\treturn total\n}",
+        "call": "f(407)",
+        "answer": "11"
+      },
+      "rust": {
+        "code": "fn f(mut n: u32) -> u32 {\n    let mut total = 0;\n    while n > 0 {\n        total += n % 10;\n        n /= 10;\n    }\n    total\n}",
+        "call": "f(407)",
+        "answer": "11"
+      },
+      "java": {
+        "code": "static int f(int n) {\n    int total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    return total;\n}",
+        "call": "f(407)",
+        "answer": "11"
+      },
+      "cpp": {
+        "code": "int f(int n) {\n    int total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    return total;\n}",
+        "call": "f(407)",
+        "answer": "11"
+      }
+    }
+  },
+  {
+    "id": "loops-hard-1",
+    "topic": "loops",
+    "difficulty": "hard",
+    "description": "Finds the greatest common divisor of two numbers",
+    "wrongDescriptions": [
+      "Finds the least common multiple of two numbers",
+      "Finds the remainder of dividing a by b",
+      "Finds the larger of two numbers"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(a, b):\n    while b:\n        a, b = b, a % b\n    return a",
+        "call": "f(12, 18)",
+        "answer": "6"
+      },
+      "javascript": {
+        "code": "function f(a, b) {\n  while (b !== 0) {\n    [a, b] = [b, a % b];\n  }\n  return a;\n}",
+        "call": "f(12, 18)",
+        "answer": "6"
+      },
+      "go": {
+        "code": "func f(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}",
+        "call": "f(12, 18)",
+        "answer": "6"
+      },
+      "rust": {
+        "code": "fn f(mut a: u32, mut b: u32) -> u32 {\n    while b != 0 {\n        (a, b) = (b, a % b);\n    }\n    a\n}",
+        "call": "f(12, 18)",
+        "answer": "6"
+      },
+      "java": {
+        "code": "static int f(int a, int b) {\n    while (b != 0) {\n        int next = a % b;\n        a = b;\n        b = next;\n    }\n    return a;\n}",
+        "call": "f(12, 18)",
+        "answer": "6"
+      },
+      "cpp": {
+        "code": "int f(int a, int b) {\n    while (b != 0) {\n        int next = a % b;\n        a = b;\n        b = next;\n    }\n    return a;\n}",
+        "call": "f(12, 18)",
+        "answer": "6"
+      }
+    }
+  },
+  {
+    "id": "loops-hard-2",
+    "topic": "loops",
+    "difficulty": "hard",
+    "description": "Breaks a number into its prime factors, including repeats",
+    "wrongDescriptions": [
+      "Lists every number that divides evenly into n",
+      "Lists every prime number up to n",
+      "Lists each different prime factor of a number once"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    result = []\n    d = 2\n    while n > 1:\n        while n % d == 0:\n            result.append(d)\n            n //= d\n        d += 1\n    return result",
+        "call": "f(12)",
+        "answer": "[2, 2, 3]"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  const result = [];\n  let d = 2;\n  while (n > 1) {\n    while (n % d === 0) {\n      result.push(d);\n      n /= d;\n    }\n    d += 1;\n  }\n  return result;\n}",
+        "call": "f(12)",
+        "answer": "[2,2,3]"
+      },
+      "go": {
+        "code": "func f(n int) []int {\n\tresult := []int{}\n\tfor d := 2; n > 1; d++ {\n\t\tfor n%d == 0 {\n\t\t\tresult = append(result, d)\n\t\t\tn /= d\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f(12)",
+        "answer": "[2,2,3]"
+      },
+      "rust": {
+        "code": "fn f(mut n: u32) -> Vec<u32> {\n    let mut result = vec![];\n    let mut d = 2;\n    while n > 1 {\n        while n % d == 0 {\n            result.push(d);\n            n /= d;\n        }\n        d += 1;\n    }\n    result\n}",
+        "call": "f(12)",
+        "answer": "[2,2,3]"
+      },
+      "java": {
+        "code": "static List<Integer> f(int n) {\n    List<Integer> result = new ArrayList<>();\n    for (int d = 2; n > 1; d++) {\n        while (n % d == 0) {\n            result.add(d);\n            n /= d;\n        }\n    }\n    return result;\n}",
+        "call": "f(12)",
+        "answer": "[2,2,3]"
+      },
+      "cpp": {
+        "code": "vector<int> f(int n) {\n    vector<int> result;\n    for (int d = 2; n > 1; d++) {\n        while (n % d == 0) {\n            result.push_back(d);\n            n /= d;\n        }\n    }\n    return result;\n}",
+        "call": "f(12)",
+        "answer": "[2,2,3]"
+      }
+    }
+  },
+  {
+    "id": "recursion-easy-1",
+    "topic": "recursion",
+    "difficulty": "easy",
+    "description": "Calculates the factorial of n",
+    "wrongDescriptions": [
+      "Adds up the numbers from 1 to n",
+      "Calculates n squared",
+      "Calculates 2 to the power of n"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    if n == 0:\n        return 1\n    return n * f(n - 1)",
+        "call": "f(4)",
+        "answer": "24"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  if (n === 0) {\n    return 1;\n  }\n  return n * f(n - 1);\n}",
+        "call": "f(4)",
+        "answer": "24"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\tif n == 0 {\n\t\treturn 1\n\t}\n\treturn n * f(n-1)\n}",
+        "call": "f(4)",
+        "answer": "24"
+      },
+      "rust": {
+        "code": "fn f(n: u64) -> u64 {\n    if n == 0 {\n        return 1;\n    }\n    n * f(n - 1)\n}",
+        "call": "f(4)",
+        "answer": "24"
+      },
+      "java": {
+        "code": "static long f(int n) {\n    if (n == 0) {\n        return 1;\n    }\n    return n * f(n - 1);\n}",
+        "call": "f(4)",
+        "answer": "24"
+      },
+      "cpp": {
+        "code": "long long f(int n) {\n    if (n == 0) {\n        return 1;\n    }\n    return n * f(n - 1);\n}",
+        "call": "f(4)",
+        "answer": "24"
+      }
+    }
+  },
+  {
+    "id": "recursion-easy-2",
+    "topic": "recursion",
+    "difficulty": "easy",
+    "description": "Counts the items in the list",
+    "wrongDescriptions": [
+      "Adds up the items in the list",
+      "Counts the different items in the list",
+      "Returns the last item in the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items):\n    if not items:\n        return 0\n    return 1 + f(items[1:])",
+        "call": "f([5, 5, 8])",
+        "answer": "3"
+      },
+      "javascript": {
+        "code": "function f(items) {\n  if (items.length === 0) {\n    return 0;\n  }\n  return 1 + f(items.slice(1));\n}",
+        "call": "f([5, 5, 8])",
+        "answer": "3"
+      },
+      "go": {
+        "code": "func f(items []int) int {\n\tif len(items) == 0 {\n\t\treturn 0\n\t}\n\treturn 1 + f(items[1:])\n}",
+        "call": "f([]int{5, 5, 8})",
+        "answer": "3"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32]) -> usize {\n    if items.is_empty() {\n        return 0;\n    }\n    1 + f(&items[1..])\n}",
+        "call": "f(&[5, 5, 8])",
+        "answer": "3"
+      },
+      "java": {
+        "code": "static int f(List<Integer> items) {\n    if (items.isEmpty()) {\n        return 0;\n    }\n    return 1 + f(items.subList(1, items.size()));\n}",
+        "call": "f(List.of(5, 5, 8))",
+        "answer": "3"
+      },
+      "cpp": {
+        "code": "int f(vector<int> items) {\n    if (items.empty()) {\n        return 0;\n    }\n    vector<int> rest(items.begin() + 1, items.end());\n    return 1 + f(rest);\n}",
+        "call": "f({5, 5, 8})",
+        "answer": "3"
+      }
+    }
+  },
+  {
+    "id": "recursion-medium-1",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "description": "Flattens every level of nested lists into one list",
+    "wrongDescriptions": [
+      "Flattens only the first level of nested lists",
+      "Removes the nested lists and everything in them",
+      "Finds how deeply the lists are nested"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items):\n    result = []\n    for item in items:\n        if isinstance(item, list):\n            result += f(item)\n        else:\n            result.append(item)\n    return result",
+        "call": "f([1, [2, [3]], 4])",
+        "answer": "[1, 2, 3, 4]"
+      },
+      "javascript": {
+        "code": "function f(items) {\n  const result = [];\n  for (const item of items) {\n    if (Array.isArray(item)) {\n      result.push(...f(item));\n    } else {\n      result.push(item);\n    }\n  }\n  return result;\n}",
+        "call": "f([1, [2, [3]], 4])",
+        "answer": "[1,2,3,4]"
+      },
+      "go": {
+        "code": "func f(items []any) []any {\n\tresult := []any{}\n\tfor _, item := range items {\n\t\tif list, ok := item.([]any); ok {\n\t\t\tresult = append(result, f(list)...)\n\t\t} else {\n\t\t\tresult = append(result, item)\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f([]any{1, []any{2, []any{3}}, 4})",
+        "answer": "[1,2,3,4]"
+      },
+      "rust": {
+        "code": "enum Item {\n    Num(i32),\n    List(Vec<Item>),\n}\nfn f(items: &[Item]) -> Vec<i32> {\n    let mut result = vec![];\n    for item in items {\n        match item {\n            Item::Num(n) => result.push(*n),\n            Item::List(list) => result.extend(f(list)),\n        }\n    }\n    result\n}",
+        "call": "f(&[Item::Num(1), Item::List(vec![Item::Num(2), Item::List(vec![Item::Num(3)])]), Item::Num(4)])",
+        "answer": "[1,2,3,4]"
+      },
+      "java": {
+        "code": "static List<Object> f(List<?> items) {\n    List<Object> result = new ArrayList<>();\n    for (Object item : items) {\n        if (item instanceof List<?> list) {\n            result.addAll(f(list));\n        } else {\n            result.add(item);\n        }\n    }\n    return result;\n}",
+        "call": "f(List.of(1, List.of(2, List.of(3)), 4))",
+        "answer": "[1,2,3,4]"
+      },
+      "cpp": {
+        "code": "struct Item {\n    variant<int, vector<Item>> value;\n};\nvector<int> f(vector<Item> items) {\n    vector<int> result;\n    for (Item& item : items) {\n        if (int* num = get_if<int>(&item.value)) {\n            result.push_back(*num);\n        } else {\n            vector<int> inner = f(get<vector<Item>>(item.value));\n            result.insert(result.end(), inner.begin(), inner.end());\n        }\n    }\n    return result;\n}",
+        "call": "f({Item{1}, Item{vector<Item>{Item{2}, Item{vector<Item>{Item{3}}}}}, Item{4}})",
+        "answer": "[1,2,3,4]"
+      }
+    }
+  },
+  {
+    "id": "recursion-medium-2",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "description": "Raises base to the power of n",
+    "wrongDescriptions": [
+      "Multiplies base by n",
+      "Doubles base n times",
+      "Divides base in half n times"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(base, n):\n    if n == 0:\n        return 1\n    half = f(base, n // 2)\n    if n % 2 == 0:\n        return half * half\n    return half * half * base",
+        "call": "f(3, 4)",
+        "answer": "81"
+      },
+      "javascript": {
+        "code": "function f(base, n) {\n  if (n === 0) {\n    return 1;\n  }\n  const half = f(base, Math.floor(n / 2));\n  if (n % 2 === 0) {\n    return half * half;\n  }\n  return half * half * base;\n}",
+        "call": "f(3, 4)",
+        "answer": "81"
+      },
+      "go": {
+        "code": "func f(base, n int) int {\n\tif n == 0 {\n\t\treturn 1\n\t}\n\thalf := f(base, n/2)\n\tif n%2 == 0 {\n\t\treturn half * half\n\t}\n\treturn half * half * base\n}",
+        "call": "f(3, 4)",
+        "answer": "81"
+      },
+      "rust": {
+        "code": "fn f(base: i64, n: u32) -> i64 {\n    if n == 0 {\n        return 1;\n    }\n    let half = f(base, n / 2);\n    if n % 2 == 0 {\n        return half * half;\n    }\n    half * half * base\n}",
+        "call": "f(3, 4)",
+        "answer": "81"
+      },
+      "java": {
+        "code": "static long f(long base, int n) {\n    if (n == 0) {\n        return 1;\n    }\n    long half = f(base, n / 2);\n    if (n % 2 == 0) {\n        return half * half;\n    }\n    return half * half * base;\n}",
+        "call": "f(3, 4)",
+        "answer": "81"
+      },
+      "cpp": {
+        "code": "long long f(long long base, int n) {\n    if (n == 0) {\n        return 1;\n    }\n    long long half = f(base, n / 2);\n    if (n % 2 == 0) {\n        return half * half;\n    }\n    return half * half * base;\n}",
+        "call": "f(3, 4)",
+        "answer": "81"
+      }
+    }
+  },
+  {
+    "id": "recursion-hard-1",
+    "topic": "recursion",
+    "difficulty": "hard",
+    "description": "Returns every subset of the items",
+    "wrongDescriptions": [
+      "Returns every ordering of the items",
+      "Returns every contiguous slice of the list",
+      "Splits the list into single-item lists"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items):\n    if not items:\n        return [[]]\n    rest = f(items[1:])\n    return rest + [[items[0]] + r for r in rest]",
+        "call": "f([1, 2])",
+        "answer": "[[], [2], [1], [1, 2]]"
+      },
+      "javascript": {
+        "code": "function f(items) {\n  if (items.length === 0) {\n    return [[]];\n  }\n  const rest = f(items.slice(1));\n  return [...rest, ...rest.map((r) => [items[0], ...r])];\n}",
+        "call": "f([1, 2])",
+        "answer": "[[],[2],[1],[1,2]]"
+      },
+      "go": {
+        "code": "func f(items []int) [][]int {\n\tif len(items) == 0 {\n\t\treturn [][]int{{}}\n\t}\n\trest := f(items[1:])\n\tresult := slices.Clone(rest)\n\tfor _, r := range rest {\n\t\tresult = append(result, append([]int{items[0]}, r...))\n\t}\n\treturn result\n}",
+        "call": "f([]int{1, 2})",
+        "answer": "[[],[2],[1],[1,2]]"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32]) -> Vec<Vec<i32>> {\n    if items.is_empty() {\n        return vec![vec![]];\n    }\n    let rest = f(&items[1..]);\n    let mut result = rest.clone();\n    for r in rest {\n        result.push([vec![items[0]], r].concat());\n    }\n    result\n}",
+        "call": "f(&[1, 2])",
+        "answer": "[[],[2],[1],[1,2]]"
+      },
+      "java": {
+        "code": "static List<List<Integer>> f(List<Integer> items) {\n    if (items.isEmpty()) {\n        return List.of(List.of());\n    }\n    List<List<Integer>> rest = f(items.subList(1, items.size()));\n    List<List<Integer>> result = new ArrayList<>(rest);\n    for (List<Integer> r : rest) {\n        List<Integer> copy = new ArrayList<>(r);\n        copy.add(0, items.get(0));\n        result.add(copy);\n    }\n    return result;\n}",
+        "call": "f(List.of(1, 2))",
+        "answer": "[[],[2],[1],[1,2]]"
+      },
+      "cpp": {
+        "code": "vector<vector<int>> f(vector<int> items) {\n    if (items.empty()) {\n        return {{}};\n    }\n    vector<int> tail(items.begin() + 1, items.end());\n    vector<vector<int>> rest = f(tail);\n    vector<vector<int>> result = rest;\n    for (vector<int> r : rest) {\n        r.insert(r.begin(), items[0]);\n        result.push_back(r);\n    }\n    return result;\n}",
+        "call": "f({1, 2})",
+        "answer": "[[],[2],[1],[1,2]]"
+      }
+    }
+  },
+  {
+    "id": "recursion-hard-2",
+    "topic": "recursion",
+    "difficulty": "hard",
+    "description": "Returns every ordering of the items",
+    "wrongDescriptions": [
+      "Returns every subset of the items",
+      "Returns every pair of items",
+      "Returns every rotation of the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items):\n    if len(items) <= 1:\n        return [items]\n    result = []\n    for i in range(len(items)):\n        rest = items[:i] + items[i + 1:]\n        for p in f(rest):\n            result.append([items[i]] + p)\n    return result",
+        "call": "f([1, 2])",
+        "answer": "[[1, 2], [2, 1]]"
+      },
+      "javascript": {
+        "code": "function f(items) {\n  if (items.length <= 1) {\n    return [items];\n  }\n  const result = [];\n  for (let i = 0; i < items.length; i++) {\n    const rest = items.filter((_, index) => index !== i);\n    for (const p of f(rest)) {\n      result.push([items[i], ...p]);\n    }\n  }\n  return result;\n}",
+        "call": "f([1, 2])",
+        "answer": "[[1,2],[2,1]]"
+      },
+      "go": {
+        "code": "func f(items []int) [][]int {\n\tif len(items) <= 1 {\n\t\treturn [][]int{items}\n\t}\n\tresult := [][]int{}\n\tfor i, item := range items {\n\t\trest := slices.Concat(items[:i], items[i+1:])\n\t\tfor _, p := range f(rest) {\n\t\t\tresult = append(result, append([]int{item}, p...))\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f([]int{1, 2})",
+        "answer": "[[1,2],[2,1]]"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32]) -> Vec<Vec<i32>> {\n    if items.len() <= 1 {\n        return vec![items.to_vec()];\n    }\n    let mut result = vec![];\n    for i in 0..items.len() {\n        let rest = [&items[..i], &items[i + 1..]].concat();\n        for p in f(&rest) {\n            result.push([vec![items[i]], p].concat());\n        }\n    }\n    result\n}",
+        "call": "f(&[1, 2])",
+        "answer": "[[1,2],[2,1]]"
+      },
+      "java": {
+        "code": "static List<List<Integer>> f(List<Integer> items) {\n    if (items.size() <= 1) {\n        return List.of(items);\n    }\n    List<List<Integer>> result = new ArrayList<>();\n    for (int i = 0; i < items.size(); i++) {\n        List<Integer> rest = new ArrayList<>(items);\n        int first = rest.remove(i);\n        for (List<Integer> p : f(rest)) {\n            p.add(0, first);\n            result.add(p);\n        }\n    }\n    return result;\n}",
+        "call": "f(List.of(1, 2))",
+        "answer": "[[1,2],[2,1]]"
+      },
+      "cpp": {
+        "code": "vector<vector<int>> f(vector<int> items) {\n    if (items.size() <= 1) {\n        return {items};\n    }\n    vector<vector<int>> result;\n    for (int i = 0; i < items.size(); i++) {\n        vector<int> rest = items;\n        rest.erase(rest.begin() + i);\n        for (vector<int> p : f(rest)) {\n            p.insert(p.begin(), items[i]);\n            result.push_back(p);\n        }\n    }\n    return result;\n}",
+        "call": "f({1, 2})",
+        "answer": "[[1,2],[2,1]]"
+      }
+    }
+  }
+]
