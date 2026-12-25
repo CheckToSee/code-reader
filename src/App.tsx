@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { loadBest, saveBest } from './bestScore'
+import { updateBest } from './bestScore'
 import { getLabel, LANGUAGES, loadLanguage, saveLanguage } from './languages'
 import { Layout } from './Layout'
 import { loadMode, MODES, saveMode, type Mode } from './modes'
@@ -11,6 +11,8 @@ import { PracticeResults } from './PracticeResults'
 import { getScore, type Answer } from './scoring'
 import { SpeedGame } from './SpeedGame'
 import { SpeedResults } from './SpeedResults'
+import { StreakGame } from './StreakGame'
+import { StreakResults } from './StreakResults'
 import { toggleTheme } from './theme'
 import type { Language } from './types'
 import './App.css'
@@ -25,6 +27,7 @@ type Result =
       previousBest: number
     }
   | { mode: 'practice'; answers: PracticeAnswer[] }
+  | { mode: 'streak'; language: Language; score: number; previousBest: number }
 
 /** The menu. Each mode runs in its own component and reports back here. */
 function App() {
@@ -50,9 +53,7 @@ function App() {
 
   const finishSpeed = useCallback(
     (answers: Answer[]) => {
-      const previousBest = loadBest(language)
-      const score = getScore(answers)
-      if (score > previousBest) saveBest(language, score)
+      const previousBest = updateBest('speed', language, getScore(answers))
       setResult({ mode: 'speed', language, answers, previousBest })
       setPlaying(false)
     },
@@ -61,6 +62,12 @@ function App() {
 
   function finishPractice(answers: PracticeAnswer[]) {
     setResult({ mode: 'practice', answers })
+    setPlaying(false)
+  }
+
+  function finishStreak(score: number) {
+    const previousBest = updateBest('streak', language, score)
+    setResult({ mode: 'streak', language, score, previousBest })
     setPlaying(false)
   }
 
@@ -102,6 +109,10 @@ function App() {
     )
   }
 
+  if (playing && mode === 'streak') {
+    return <StreakGame language={language} onFinish={finishStreak} />
+  }
+
   return (
     <Layout
       footer={
@@ -118,6 +129,13 @@ function App() {
         />
       )}
       {result?.mode === 'practice' && <PracticeResults answers={result.answers} />}
+      {result?.mode === 'streak' && (
+        <StreakResults
+          language={result.language}
+          score={result.score}
+          previousBest={result.previousBest}
+        />
+      )}
       {!result && <Intro mode={mode} language={language} />}
       <Picker
         label="Mode"
@@ -148,6 +166,16 @@ function Intro({ mode, language }: { mode: Mode; language: Language }) {
         <p className="muted">
           {PRACTICE_LENGTH} questions with no clock. After each one, you see the
           right answer and move on when you're ready.
+        </p>
+      </>
+    )
+  }
+  if (mode === 'streak') {
+    return (
+      <>
+        <h1>How many {getLabel(language)} functions can you get in a row?</h1>
+        <p className="muted">
+          No clock, but one wrong answer ends the run. Take your time.
         </p>
       </>
     )

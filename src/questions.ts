@@ -16,3 +16,12 @@ export function shuffle<T>(items: T[]): T[] {
 export function shuffleChoices(question: Question): string[] {
   return shuffle([question.description, ...question.wrongDescriptions])
 }
+
+/**
+ * Drop the current question from the queue. Once every question has been
+ * shown, go around again, without showing the same one twice in a row.
+ */
+export function takeNext([current, ...rest]: Question[]): Question[] {
+  if (rest.length > 0) return rest
+  return shuffle(questions.filter((question) => question !== current))
+}

@@ -1,4 +1,4 @@
-import { questions, shuffle, shuffleChoices } from './questions'
+import { questions, shuffle, shuffleChoices, takeNext } from './questions'
 import { countLines, type Answer } from './scoring'
 import type { Language, Question } from './types'
 
@@ -37,13 +37,9 @@ export function answerQuestion(
   choice: string,
   now: number,
 ): Round {
-  const [current, ...rest] = round.queue
+  const current = round.queue[0]
   const correct = choice === current.description
-
-  // Once every question has been shown, go around again. Leaving out the
-  // current one stops it from appearing twice in a row.
-  const queue =
-    rest.length > 0 ? rest : shuffle(questions.filter((q) => q !== current))
+  const queue = takeNext(round.queue)
 
   return {
     language: round.language,
