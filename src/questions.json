@@ -1634,6 +1634,92 @@
     }
   },
   {
+    "id": "loops-easy-3",
+    "topic": "loops",
+    "difficulty": "easy",
+    "description": "Multiplies all the numbers together",
+    "wrongDescriptions": [
+      "Adds up all the numbers in the list",
+      "Multiplies the first and last numbers",
+      "Doubles each number in the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    result = 1\n    for n in nums:\n        result *= n\n    return result",
+        "call": "f([2, 3, 4])",
+        "answer": "24"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let result = 1;\n  for (const n of nums) {\n    result *= n;\n  }\n  return result;\n}",
+        "call": "f([2, 3, 4])",
+        "answer": "24"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tresult := 1\n\tfor _, n := range nums {\n\t\tresult *= n\n\t}\n\treturn result\n}",
+        "call": "f([]int{2, 3, 4})",
+        "answer": "24"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    let mut result = 1;\n    for n in nums {\n        result *= n;\n    }\n    result\n}",
+        "call": "f(&[2, 3, 4])",
+        "answer": "24"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    int result = 1;\n    for (int n : nums) {\n        result *= n;\n    }\n    return result;\n}",
+        "call": "f(new int[] {2, 3, 4})",
+        "answer": "24"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    int result = 1;\n    for (int n : nums) {\n        result *= n;\n    }\n    return result;\n}",
+        "call": "f({2, 3, 4})",
+        "answer": "24"
+      }
+    }
+  },
+  {
+    "id": "loops-easy-4",
+    "topic": "loops",
+    "difficulty": "easy",
+    "description": "Finds the position of the first negative number, or -1",
+    "wrongDescriptions": [
+      "Finds the position of the last negative number, or -1",
+      "Finds the first negative number itself, or -1",
+      "Counts the negative numbers, or gives -1 if none"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    for i in range(len(nums)):\n        if nums[i] < 0:\n            return i\n    return -1",
+        "call": "f([5, 2, -4, -8])",
+        "answer": "2"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] < 0) {\n      return i;\n    }\n  }\n  return -1;\n}",
+        "call": "f([5, 2, -4, -8])",
+        "answer": "2"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tfor i, n := range nums {\n\t\tif n < 0 {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}",
+        "call": "f([]int{5, 2, -4, -8})",
+        "answer": "2"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    for i in 0..nums.len() {\n        if nums[i] < 0 {\n            return i as i32;\n        }\n    }\n    -1\n}",
+        "call": "f(&[5, 2, -4, -8])",
+        "answer": "2"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    for (int i = 0; i < nums.length; i++) {\n        if (nums[i] < 0) {\n            return i;\n        }\n    }\n    return -1;\n}",
+        "call": "f(new int[] {5, 2, -4, -8})",
+        "answer": "2"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    for (int i = 0; i < nums.size(); i++) {\n        if (nums[i] < 0) {\n            return i;\n        }\n    }\n    return -1;\n}",
+        "call": "f({5, 2, -4, -8})",
+        "answer": "2"
+      }
+    }
+  },
+  {
     "id": "loops-medium-1",
     "topic": "loops",
     "difficulty": "medium",
@@ -1720,6 +1806,92 @@
     }
   },
   {
+    "id": "loops-medium-3",
+    "topic": "loops",
+    "difficulty": "medium",
+    "description": "Finds the nth Fibonacci number",
+    "wrongDescriptions": [
+      "Finds the nth odd number",
+      "Adds up the numbers from 1 to n",
+      "Calculates 2 to the power of n"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+        "call": "f(6)",
+        "answer": "8"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  let [a, b] = [0, 1];\n  for (let i = 0; i < n; i++) {\n    [a, b] = [b, a + b];\n  }\n  return a;\n}",
+        "call": "f(6)",
+        "answer": "8"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\ta, b := 0, 1\n\tfor i := 0; i < n; i++ {\n\t\ta, b = b, a+b\n\t}\n\treturn a\n}",
+        "call": "f(6)",
+        "answer": "8"
+      },
+      "rust": {
+        "code": "fn f(n: u32) -> u64 {\n    let (mut a, mut b) = (0, 1);\n    for _ in 0..n {\n        (a, b) = (b, a + b);\n    }\n    a\n}",
+        "call": "f(6)",
+        "answer": "8"
+      },
+      "java": {
+        "code": "static long f(int n) {\n    long a = 0;\n    long b = 1;\n    for (int i = 0; i < n; i++) {\n        long next = a + b;\n        a = b;\n        b = next;\n    }\n    return a;\n}",
+        "call": "f(6)",
+        "answer": "8"
+      },
+      "cpp": {
+        "code": "long long f(int n) {\n    long long a = 0;\n    long long b = 1;\n    for (int i = 0; i < n; i++) {\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    return a;\n}",
+        "call": "f(6)",
+        "answer": "8"
+      }
+    }
+  },
+  {
+    "id": "loops-medium-4",
+    "topic": "loops",
+    "difficulty": "medium",
+    "description": "Reverses the digits of a positive number",
+    "wrongDescriptions": [
+      "Adds up the digits of a positive number",
+      "Sorts the digits of a positive number",
+      "Removes the zeros from a positive number"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    result = 0\n    while n > 0:\n        result = result * 10 + n % 10\n        n //= 10\n    return result",
+        "call": "f(407)",
+        "answer": "704"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  let result = 0;\n  while (n > 0) {\n    result = result * 10 + (n % 10);\n    n = Math.floor(n / 10);\n  }\n  return result;\n}",
+        "call": "f(407)",
+        "answer": "704"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\tresult := 0\n\tfor n > 0 {\n\t\tresult = result*10 + n%10\n\t\tn /= 10\n\t}\n\treturn result\n}",
+        "call": "f(407)",
+        "answer": "704"
+      },
+      "rust": {
+        "code": "fn f(mut n: u32) -> u32 {\n    let mut result = 0;\n    while n > 0 {\n        result = result * 10 + n % 10;\n        n /= 10;\n    }\n    result\n}",
+        "call": "f(407)",
+        "answer": "704"
+      },
+      "java": {
+        "code": "static int f(int n) {\n    int result = 0;\n    while (n > 0) {\n        result = result * 10 + n % 10;\n        n /= 10;\n    }\n    return result;\n}",
+        "call": "f(407)",
+        "answer": "704"
+      },
+      "cpp": {
+        "code": "int f(int n) {\n    int result = 0;\n    while (n > 0) {\n        result = result * 10 + n % 10;\n        n /= 10;\n    }\n    return result;\n}",
+        "call": "f(407)",
+        "answer": "704"
+      }
+    }
+  },
+  {
     "id": "loops-hard-1",
     "topic": "loops",
     "difficulty": "hard",
@@ -1802,6 +1974,92 @@
         "code": "vector<int> f(int n) {\n    vector<int> result;\n    for (int d = 2; n > 1; d++) {\n        while (n % d == 0) {\n            result.push_back(d);\n            n /= d;\n        }\n    }\n    return result;\n}",
         "call": "f(12)",
         "answer": "[2,2,3]"
+      }
+    }
+  },
+  {
+    "id": "loops-hard-3",
+    "topic": "loops",
+    "difficulty": "hard",
+    "description": "Finds the largest sum of any run of neighboring numbers",
+    "wrongDescriptions": [
+      "Finds the largest sum of any two neighboring numbers",
+      "Finds the length of the longest run of rising numbers",
+      "Finds the sum of all the positive numbers in the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    best = nums[0]\n    current = 0\n    for n in nums:\n        current = max(current + n, n)\n        best = max(best, current)\n    return best",
+        "call": "f([2, -5, 4, -1, 3])",
+        "answer": "6"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let best = nums[0];\n  let current = 0;\n  for (const n of nums) {\n    current = Math.max(current + n, n);\n    best = Math.max(best, current);\n  }\n  return best;\n}",
+        "call": "f([2, -5, 4, -1, 3])",
+        "answer": "6"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tbest, current := nums[0], 0\n\tfor _, n := range nums {\n\t\tcurrent = max(current+n, n)\n\t\tbest = max(best, current)\n\t}\n\treturn best\n}",
+        "call": "f([]int{2, -5, 4, -1, 3})",
+        "answer": "6"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    let mut best = nums[0];\n    let mut current = 0;\n    for &n in nums {\n        current = n.max(current + n);\n        best = best.max(current);\n    }\n    best\n}",
+        "call": "f(&[2, -5, 4, -1, 3])",
+        "answer": "6"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    int best = nums[0];\n    int current = 0;\n    for (int n : nums) {\n        current = Math.max(current + n, n);\n        best = Math.max(best, current);\n    }\n    return best;\n}",
+        "call": "f(new int[] {2, -5, 4, -1, 3})",
+        "answer": "6"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    int best = nums[0];\n    int current = 0;\n    for (int n : nums) {\n        current = max(current + n, n);\n        best = max(best, current);\n    }\n    return best;\n}",
+        "call": "f({2, -5, 4, -1, 3})",
+        "answer": "6"
+      }
+    }
+  },
+  {
+    "id": "loops-hard-4",
+    "topic": "loops",
+    "difficulty": "hard",
+    "description": "Finds the largest rise from one number to a later one",
+    "wrongDescriptions": [
+      "Finds the largest drop from one number to a later one",
+      "Finds the largest rise between two neighboring numbers",
+      "Finds the gap between the smallest and largest numbers"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    best = 0\n    low = nums[0]\n    for n in nums:\n        low = min(low, n)\n        best = max(best, n - low)\n    return best",
+        "call": "f([7, 2, 6, 1, 4])",
+        "answer": "4"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  let best = 0;\n  let low = nums[0];\n  for (const n of nums) {\n    low = Math.min(low, n);\n    best = Math.max(best, n - low);\n  }\n  return best;\n}",
+        "call": "f([7, 2, 6, 1, 4])",
+        "answer": "4"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tbest, low := 0, nums[0]\n\tfor _, n := range nums {\n\t\tlow = min(low, n)\n\t\tbest = max(best, n-low)\n\t}\n\treturn best\n}",
+        "call": "f([]int{7, 2, 6, 1, 4})",
+        "answer": "4"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    let mut best: i32 = 0;\n    let mut low = nums[0];\n    for &n in nums {\n        low = low.min(n);\n        best = best.max(n - low);\n    }\n    best\n}",
+        "call": "f(&[7, 2, 6, 1, 4])",
+        "answer": "4"
+      },
+      "java": {
+        "code": "static int f(int[] nums) {\n    int best = 0;\n    int low = nums[0];\n    for (int n : nums) {\n        low = Math.min(low, n);\n        best = Math.max(best, n - low);\n    }\n    return best;\n}",
+        "call": "f(new int[] {7, 2, 6, 1, 4})",
+        "answer": "4"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    int best = 0;\n    int low = nums[0];\n    for (int n : nums) {\n        low = min(low, n);\n        best = max(best, n - low);\n    }\n    return best;\n}",
+        "call": "f({7, 2, 6, 1, 4})",
+        "answer": "4"
       }
     }
   },
