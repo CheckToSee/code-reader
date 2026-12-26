@@ -5,17 +5,20 @@ type Props = {
   question: Question
   language: Language
   choices: string[]
-  /** The chosen description. Once set, the right answer is revealed. */
+  /** The chosen description, if there is one. */
   picked?: string | null
+  /** Whether to show the right answer. */
+  revealed?: boolean
   onChoose: (choice: string) => void
 }
 
 /** The code, the question and its 4 choices. Every mode uses this. */
 export function QuestionCard(props: Props) {
-  const { question, language, choices, picked = null, onChoose } = props
+  const { question, language, choices, onChoose } = props
+  const { picked = null, revealed = false } = props
 
   function getMark(choice: string) {
-    if (picked === null) return null
+    if (!revealed) return null
     if (choice === question.description) return 'correct'
     return choice === picked ? 'incorrect' : 'faded'
   }
@@ -31,7 +34,7 @@ export function QuestionCard(props: Props) {
             <li key={choice}>
               <button
                 className={mark ?? undefined}
-                aria-disabled={picked !== null}
+                aria-disabled={revealed}
                 onClick={() => onChoose(choice)}
               >
                 <kbd>

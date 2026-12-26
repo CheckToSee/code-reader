@@ -295,7 +295,20 @@ dd {
   margin-left: 4px;
 }
 
-/* Practice and streak */
+.streak-count {
+  color: var(--muted);
+  line-height: 24px;
+}
+
+.streak-count strong {
+  color: var(--text);
+}
+
+.clock [role='status']:empty {
+  display: none;
+}
+
+/* Practice */
 .progress {
   display: flex;
   justify-content: space-between;

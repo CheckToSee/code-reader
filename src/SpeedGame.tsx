@@ -3,6 +3,7 @@ import { Layout } from './Layout'
 import { QuestionCard } from './QuestionCard'
 import { answerQuestion, ROUND_MS, startRound } from './round'
 import type { Answer } from './scoring'
+import { TimeBar } from './TimeBar'
 import type { Language } from './types'
 
 type Props = {
@@ -58,9 +59,7 @@ export function SpeedGame({ language, onFinish }: Props) {
       }
     >
       <div className="clock">
-        <div className="time-bar">
-          <div style={{ transform: `scaleX(${timeLeft / ROUND_MS})` }} />
-        </div>
+        <TimeBar timeLeft={timeLeft} total={ROUND_MS} />
         <span className="timer">{Math.ceil(timeLeft / 1000)}</span>
       </div>
       {/* A new key per question makes React rebuild this, replaying the flash. */}

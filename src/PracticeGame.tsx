@@ -83,6 +83,7 @@ export function PracticeGame({ language, onFinish, onQuit }: Props) {
           language={language}
           choices={choices}
           picked={picked}
+          revealed={picked !== null}
           onChoose={choose}
         />
       </section>

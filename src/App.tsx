@@ -8,9 +8,11 @@ import { Picker } from './Picker'
 import { PRACTICE_LENGTH, type PracticeAnswer } from './practice'
 import { PracticeGame } from './PracticeGame'
 import { PracticeResults } from './PracticeResults'
+import { ROUND_MS } from './round'
 import { getScore, type Answer } from './scoring'
 import { SpeedGame } from './SpeedGame'
 import { SpeedResults } from './SpeedResults'
+import { QUESTION_MS } from './streak'
 import { StreakGame } from './StreakGame'
 import { StreakResults } from './StreakResults'
 import { toggleTheme } from './theme'
@@ -175,14 +177,17 @@ function Intro({ mode, language }: { mode: Mode; language: Language }) {
       <>
         <h1>How many {getLabel(language)} functions can you get in a row?</h1>
         <p className="muted">
-          No clock, but one wrong answer ends the run. Take your time.
+          You get {QUESTION_MS / 1000} seconds for each one. A wrong answer or
+          running out of time ends the run.
         </p>
       </>
     )
   }
   return (
     <>
-      <h1>How much {getLabel(language)} can you read in 45 seconds?</h1>
+      <h1>
+        How much {getLabel(language)} can you read in {ROUND_MS / 1000} seconds?
+      </h1>
       <p className="muted">
         Pick what each function does. You score its lines of code when you're
         right, and lose 3 seconds when you're wrong.

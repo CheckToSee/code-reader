@@ -2,7 +2,7 @@ import { questions, shuffle, shuffleChoices, takeNext } from './questions'
 import { countLines, type Answer } from './scoring'
 import type { Language, Question } from './types'
 
-export const ROUND_MS = 45_000
+export const ROUND_MS = 60_000
 const PENALTY_MS = 3_000
 
 export type Round = {
