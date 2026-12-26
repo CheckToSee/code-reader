@@ -10,9 +10,10 @@ type Props = {
   language: Language
   onFinish: (answers: Answer[]) => void
   onRestart: () => void
+  onExit: () => void
 }
 
-export function SpeedGame({ language, onFinish, onRestart }: Props) {
+export function SpeedGame({ language, onFinish, onRestart, onExit }: Props) {
   const [round, setRound] = useState(() => startRound(language, Date.now()))
   const [now, setNow] = useState(() => Date.now())
   const timeLeft = Math.min(ROUND_MS, Math.max(0, round.endsAt - now))
@@ -53,6 +54,7 @@ export function SpeedGame({ language, onFinish, onRestart }: Props) {
   return (
     <Layout
       onRestart={onRestart}
+      onExit={onExit}
       footer={
         <span>
           <kbd>1</kbd>-<kbd>4</kbd> Choose

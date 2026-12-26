@@ -13,11 +13,11 @@ import type { Language } from './types'
 type Props = {
   language: Language
   onFinish: (answers: PracticeAnswer[]) => void
-  onQuit: () => void
   onRestart: () => void
+  onExit: () => void
 }
 
-export function PracticeGame({ language, onFinish, onQuit, onRestart }: Props) {
+export function PracticeGame({ language, onFinish, onRestart, onExit }: Props) {
   const [practice, setPractice] = useState(startPractice)
   const { questions, index, choices, picked, answers } = practice
   const last = isLastQuestion(practice)
@@ -37,9 +37,7 @@ export function PracticeGame({ language, onFinish, onQuit, onRestart }: Props) {
       // Ignore held keys, and browser shortcuts such as Cmd+1.
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
 
-      if (event.key === 'Escape') {
-        onQuit()
-      } else if (event.key === 'Enter' && picked !== null) {
+      if (event.key === 'Enter' && picked !== null) {
         event.preventDefault() // don't also click a focused button
         next()
       } else if (['1', '2', '3', '4'].includes(event.key)) {
@@ -53,21 +51,17 @@ export function PracticeGame({ language, onFinish, onQuit, onRestart }: Props) {
   return (
     <Layout
       onRestart={onRestart}
+      onExit={onExit}
       footer={
-        <>
-          {picked === null ? (
-            <span>
-              <kbd>1</kbd>-<kbd>4</kbd> Choose
-            </span>
-          ) : (
-            <button className="next" onClick={next}>
-              <kbd>Enter</kbd> {last ? 'See results' : 'Next question'}
-            </button>
-          )}
-          <button onClick={onQuit}>
-            <kbd>Esc</kbd> Quit
+        picked === null ? (
+          <span>
+            <kbd>1</kbd>-<kbd>4</kbd> Choose
+          </span>
+        ) : (
+          <button className="next" onClick={next}>
+            <kbd>Enter</kbd> {last ? 'See results' : 'Next question'}
           </button>
-        </>
+        )
       }
     >
       <div className="progress">

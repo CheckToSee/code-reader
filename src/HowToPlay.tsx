@@ -87,7 +87,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
             <kbd>Tab</kbd> Restart during a game
           </li>
           <li>
-            <kbd>Esc</kbd> Leave Practice or Streak
+            <kbd>Esc</kbd> Exit a game
           </li>
           <li>
             <kbd>H</kbd> Show this again

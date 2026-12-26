@@ -43,9 +43,7 @@ export function StreakGame({ language, onFinish, onRestart }: Props) {
       // Ignore held keys, and browser shortcuts such as Cmd+1.
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
 
-      if (event.key === 'Escape') {
-        onFinish(score)
-      } else if (event.key === 'Enter' && ended) {
+      if (event.key === 'Enter' && ended) {
         event.preventDefault() // don't also click a focused button
         onFinish(score)
       } else if (['1', '2', '3', '4'].includes(event.key)) {
@@ -59,16 +57,12 @@ export function StreakGame({ language, onFinish, onRestart }: Props) {
   return (
     <Layout
       onRestart={() => onRestart(score)}
+      onExit={() => onFinish(score)}
       footer={
         !ended ? (
-          <>
-            <span>
-              <kbd>1</kbd>-<kbd>4</kbd> Choose
-            </span>
-            <button onClick={() => onFinish(score)}>
-              <kbd>Esc</kbd> End run
-            </button>
-          </>
+          <span>
+            <kbd>1</kbd>-<kbd>4</kbd> Choose
+          </span>
         ) : (
           <button className="next" onClick={() => onFinish(score)}>
             <kbd>Enter</kbd> See results

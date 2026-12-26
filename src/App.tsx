@@ -49,6 +49,8 @@ function App() {
     setPlaying(true)
   }
 
+  const exit = useCallback(() => setPlaying(false), [])
+
   const restart = useCallback(() => setGameNumber((n) => n + 1), [])
 
   function restartStreak(score: number) {
@@ -124,6 +126,7 @@ function App() {
         language={language}
         onFinish={finishSpeed}
         onRestart={restart}
+        onExit={exit}
       />
     )
   }
@@ -134,8 +137,8 @@ function App() {
         key={gameNumber}
         language={language}
         onFinish={finishPractice}
-        onQuit={() => setPlaying(false)}
         onRestart={restart}
+        onExit={exit}
       />
     )
   }

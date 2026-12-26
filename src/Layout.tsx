@@ -4,26 +4,31 @@ import { toggleTheme } from './theme'
 type Props = {
   /** Starts the game over. Only a game being played has it. */
   onRestart?: () => void
+  /** Leaves the game. Only a game being played has it. */
+  onExit?: () => void
   /** Opens "How to play". Only the menu has it. */
   onHelp?: () => void
   footer: ReactNode
   children: ReactNode
 }
 
-/** The frame around every screen. During a game, the header only offers a restart. */
-export function Layout({ onRestart, onHelp, footer, children }: Props) {
+/** The frame around every screen. During a game, the header offers restart and exit instead. */
+export function Layout({ onRestart, onExit, onHelp, footer, children }: Props) {
   useEffect(() => {
-    if (!onRestart) return
+    if (!onRestart && !onExit) return
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'Tab') return
       // Leave browser shortcuts alone. Shift+Tab still moves between buttons.
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      event.preventDefault() // don't also move to the next button
-      if (!event.repeat) onRestart?.()
+      if (event.key === 'Tab') {
+        event.preventDefault() // don't also move to the next button
+        if (!event.repeat) onRestart?.()
+      } else if (event.key === 'Escape' && !event.repeat) {
+        onExit?.()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onRestart])
+  }, [onRestart, onExit])
 
   return (
     <div className="layout">
@@ -35,9 +40,14 @@ export function Layout({ onRestart, onHelp, footer, children }: Props) {
           onMouseDown={(event) => event.preventDefault()}
         >
           {onRestart ? (
-            <button onClick={onRestart}>
-              <kbd>Tab</kbd> Restart
-            </button>
+            <>
+              <button onClick={onRestart}>
+                <kbd>Tab</kbd> Restart
+              </button>
+              <button onClick={onExit}>
+                <kbd>Esc</kbd> Exit
+              </button>
+            </>
           ) : (
             <>
               <button onClick={onHelp}>
