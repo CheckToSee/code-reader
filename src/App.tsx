@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { updateBest } from './bestScore'
+import { hasSeenHelp, markHelpSeen } from './help'
+import { HowToPlay } from './HowToPlay'
 import { getLabel, LANGUAGES, loadLanguage, saveLanguage } from './languages'
 import { Layout } from './Layout'
 import { loadMode, MODES, saveMode, type Mode } from './modes'
@@ -37,6 +39,8 @@ function App() {
   const [mode, setMode] = useState(loadMode)
   const [playing, setPlaying] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
+  // Opens by itself on the first visit.
+  const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp())
 
   function start() {
     setResult(null)
@@ -52,6 +56,11 @@ function App() {
     setMode(next)
     saveMode(next)
   }
+
+  const closeHelp = useCallback(() => {
+    markHelpSeen()
+    setHelpOpen(false)
+  }, [])
 
   const finishSpeed = useCallback(
     (answers: Answer[]) => {
@@ -73,9 +82,9 @@ function App() {
     setPlaying(false)
   }
 
-  // Menu keys. Each game handles its own keys while it is being played.
+  // Menu keys. The games and the help popup handle their own.
   useEffect(() => {
-    if (playing) return
+    if (playing || helpOpen) return
     function onKeyDown(event: KeyboardEvent) {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
 
@@ -84,6 +93,8 @@ function App() {
         if (!(event.target instanceof HTMLButtonElement)) start()
       } else if (event.key.toLowerCase() === 't') {
         toggleTheme()
+      } else if (event.key.toLowerCase() === 'h') {
+        setHelpOpen(true)
       } else if (event.key === 'ArrowLeft') {
         changeLanguage(getNeighbor(LANGUAGES, language, -1))
       } else if (event.key === 'ArrowRight') {
@@ -95,7 +106,7 @@ function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [playing, language, mode])
+  }, [playing, helpOpen, language, mode])
 
   if (playing && mode === 'speed') {
     return <SpeedGame language={language} onFinish={finishSpeed} />
@@ -117,12 +128,14 @@ function App() {
 
   return (
     <Layout
+      onHelp={() => setHelpOpen(true)}
       footer={
         <span>
           <kbd>Enter</kbd> Start
         </span>
       }
     >
+      {helpOpen && <HowToPlay onClose={closeHelp} />}
       {result?.mode === 'speed' && (
         <SpeedResults
           language={result.language}

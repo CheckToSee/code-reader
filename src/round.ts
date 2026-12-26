@@ -3,7 +3,7 @@ import { countLines, type Answer } from './scoring'
 import type { Language, Question } from './types'
 
 export const ROUND_MS = 60_000
-const PENALTY_MS = 3_000
+export const PENALTY_MS = 3_000
 
 export type Round = {
   language: Language
