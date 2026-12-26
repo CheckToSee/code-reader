@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "check:questions": "python3 scripts/check_questions.py",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "scripts/deploy.sh"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",

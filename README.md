@@ -4,6 +4,8 @@ A game for getting faster at reading code. You see a short function and pick
 what it does. There are 60 questions, each in Python, JavaScript, Go, Rust, Java
 and C++.
 
+**Play it: https://checktosee.github.io/code-reader/**
+
 ## Modes
 
 - **Speed:** read as much as you can in 60 seconds. A right answer scores its
@@ -29,6 +31,7 @@ bun run dev
 | `bun test` | Tests the rules and scoring |
 | `bun run lint` | Checks the code style |
 | `bun run check:questions` | Runs every function and checks its saved answer |
+| `bun run deploy` | Builds the site and publishes it to GitHub Pages |
 
 ## Questions
 
