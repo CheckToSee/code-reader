@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# Code Reader
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A game for getting faster at reading code. You see a short function and pick
+what it does. There are 60 questions, each in Python, JavaScript, Go, Rust, Java
+and C++.
 
-Currently, two official plugins are available:
+## Modes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Speed:** read as much as you can in 60 seconds. A right answer scores its
+  lines of code, and a wrong one costs 3 seconds.
+- **Practice:** 10 questions with no clock. You see the right answer after each.
+- **Streak:** 20 seconds per question. One miss ends the run.
 
-## React Compiler
+Best scores are saved in your browser, separately for each language.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+You need [Bun](https://bun.sh).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+bun install
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Command | What it does |
+|---|---|
+| `bun run dev` | Starts the game for development |
+| `bun run build` | Builds the site into `dist/` |
+| `bun test` | Tests the rules and scoring |
+| `bun run lint` | Checks the code style |
+| `bun run check:questions` | Runs every function and checks its saved answer |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Questions
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+They all live in `src/questions.json`. Each one has a right description, 3 wrong
+ones, and a version in every language with its code, a sample call and the
+answer.
 
+After changing them, run the checker. Name a topic to check only that one, which
+is much quicker:
+
+```sh
+bun run check:questions loops
 ```
+
+It really runs the code, so it needs `python3`, `go`, `rustc`, `java` (21 or
+newer) and `clang++`. It can't tell whether a description is true, so read those
+yourself. Keep functions to 16 lines so they fit on one screen.
+
+## Where things are
+
+- `src/App.tsx` is the menu. Each mode has its own `*Game.tsx` and `*Results.tsx`.
+- `src/round.ts`, `src/practice.ts` and `src/streak.ts` hold each mode's rules.
+- `src/index.css` has the colors for the light and dark themes.
+- `scripts/` has the question checker.
