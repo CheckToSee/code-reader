@@ -21,10 +21,6 @@ export function getScore(answers: Answer[]): number {
     .reduce((total, answer) => total + answer.lines, 0)
 }
 
-export function getLinesPerMinute(score: number, roundMs: number): number {
-  return Math.round((score * 60_000) / roundMs)
-}
-
 /** Percentage of answers that were correct, or null if there were none. */
 export function getAccuracy(answers: { correct: boolean }[]): number | null {
   if (answers.length === 0) return null

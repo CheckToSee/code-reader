@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import {
   countLines,
   getAccuracy,
-  getLinesPerMinute,
   getMostMissedTopics,
   getScore,
   getSlowestTopic,
@@ -39,16 +38,6 @@ describe('getScore', () => {
       answer({ lines: 10 }),
     ]
     expect(getScore(answers)).toBe(15)
-  })
-})
-
-describe('getLinesPerMinute', () => {
-  test('scales a 45-second round up to a minute', () => {
-    expect(getLinesPerMinute(30, 45_000)).toBe(40)
-  })
-
-  test('rounds to a whole number', () => {
-    expect(getLinesPerMinute(10, 45_000)).toBe(13)
   })
 })
 

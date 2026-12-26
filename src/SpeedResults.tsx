@@ -1,8 +1,6 @@
 import { getLabel } from './languages'
-import { ROUND_MS } from './round'
 import {
   getAccuracy,
-  getLinesPerMinute,
   getScore,
   getSlowestTopic,
   type Answer,
@@ -28,10 +26,6 @@ export function SpeedResults({ language, answers, previousBest }: Props) {
         {score > previousBest && <span className="new-best">New best</span>}
       </h1>
       <dl>
-        <div>
-          <dt>Lines per minute</dt>
-          <dd>{getLinesPerMinute(score, ROUND_MS)}</dd>
-        </div>
         <div>
           <dt>Accuracy</dt>
           <dd>
