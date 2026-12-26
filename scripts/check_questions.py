@@ -1,4 +1,7 @@
-"""Check that every question is well formed and its saved answers are correct."""
+"""Check that every question is well formed and its saved answers are correct.
+
+Name one or more topics to check only those: bun run check:questions dicts
+"""
 
 import json
 import re
@@ -176,7 +179,15 @@ def check(question):
 
 
 def main():
+    topics = sys.argv[1:]
+    unknown = [topic for topic in topics if topic not in TOPICS]
+    if unknown:
+        print(f"Unknown topic: {', '.join(unknown)}. Choose from: {', '.join(TOPICS)}")
+        return 1
+
     questions = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8"))
+    if topics:
+        questions = [q for q in questions if q.get("topic") in topics]
     seen_ids = set()
     failed = 0
 
