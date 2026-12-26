@@ -1118,6 +1118,92 @@
     }
   },
   {
+    "id": "dicts-easy-3",
+    "topic": "dicts",
+    "difficulty": "easy",
+    "description": "Keeps only the entries worth at most limit",
+    "wrongDescriptions": [
+      "Keeps only the entries worth more than limit",
+      "Lowers every value above limit down to limit",
+      "Counts the entries worth at most limit"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(prices, limit):\n    result = {}\n    for name, price in prices.items():\n        if price <= limit:\n            result[name] = price\n    return result",
+        "call": "f({'cake': 6, 'pie': 4, 'tea': 3}, 4)",
+        "answer": "{'pie': 4, 'tea': 3}"
+      },
+      "javascript": {
+        "code": "function f(prices, limit) {\n  const result = {};\n  for (const [name, price] of Object.entries(prices)) {\n    if (price <= limit) {\n      result[name] = price;\n    }\n  }\n  return result;\n}",
+        "call": "f({ cake: 6, pie: 4, tea: 3 }, 4)",
+        "answer": "{\"pie\":4,\"tea\":3}"
+      },
+      "go": {
+        "code": "func f(prices map[string]int, limit int) map[string]int {\n\tresult := map[string]int{}\n\tfor name, price := range prices {\n\t\tif price <= limit {\n\t\t\tresult[name] = price\n\t\t}\n\t}\n\treturn result\n}",
+        "call": "f(map[string]int{\"cake\": 6, \"pie\": 4, \"tea\": 3}, 4)",
+        "answer": "{\"pie\":4,\"tea\":3}"
+      },
+      "rust": {
+        "code": "fn f(prices: HashMap<String, i32>, limit: i32) -> HashMap<String, i32> {\n    let mut result = HashMap::new();\n    for (name, price) in prices {\n        if price <= limit {\n            result.insert(name, price);\n        }\n    }\n    result\n}",
+        "call": "f(HashMap::from([(\"cake\".to_string(), 6), (\"pie\".to_string(), 4), (\"tea\".to_string(), 3)]), 4)",
+        "answer": "{\"pie\":4,\"tea\":3}"
+      },
+      "java": {
+        "code": "static Map<String, Integer> f(Map<String, Integer> prices, int limit) {\n    Map<String, Integer> result = new HashMap<>();\n    for (String name : prices.keySet()) {\n        int price = prices.get(name);\n        if (price <= limit) {\n            result.put(name, price);\n        }\n    }\n    return result;\n}",
+        "call": "f(Map.of(\"cake\", 6, \"pie\", 4, \"tea\", 3), 4)",
+        "answer": "{\"pie\":4,\"tea\":3}"
+      },
+      "cpp": {
+        "code": "map<string, int> f(map<string, int> prices, int limit) {\n    map<string, int> result;\n    for (auto& [name, price] : prices) {\n        if (price <= limit) {\n            result[name] = price;\n        }\n    }\n    return result;\n}",
+        "call": "f({{\"cake\", 6}, {\"pie\", 4}, {\"tea\", 3}}, 4)",
+        "answer": "{\"pie\":4,\"tea\":3}"
+      }
+    }
+  },
+  {
+    "id": "dicts-easy-4",
+    "topic": "dicts",
+    "difficulty": "easy",
+    "description": "Uses the first list as keys and the second list as values",
+    "wrongDescriptions": [
+      "Uses the second list as keys and the first list as values",
+      "Maps each item in the first list to its place in the second",
+      "Maps each item in the first list to its count in the second"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(a, b):\n    result = {}\n    for i in range(len(a)):\n        result[a[i]] = b[i]\n    return result",
+        "call": "f(['a', 'b'], [1, 2])",
+        "answer": "{'a': 1, 'b': 2}"
+      },
+      "javascript": {
+        "code": "function f(a, b) {\n  const result = {};\n  for (let i = 0; i < a.length; i++) {\n    result[a[i]] = b[i];\n  }\n  return result;\n}",
+        "call": "f(['a', 'b'], [1, 2])",
+        "answer": "{\"a\":1,\"b\":2}"
+      },
+      "go": {
+        "code": "func f(a []string, b []int) map[string]int {\n\tresult := map[string]int{}\n\tfor i := range a {\n\t\tresult[a[i]] = b[i]\n\t}\n\treturn result\n}",
+        "call": "f([]string{\"a\", \"b\"}, []int{1, 2})",
+        "answer": "{\"a\":1,\"b\":2}"
+      },
+      "rust": {
+        "code": "fn f(a: &[&str], b: &[i32]) -> HashMap<String, i32> {\n    let mut result = HashMap::new();\n    for i in 0..a.len() {\n        result.insert(a[i].to_string(), b[i]);\n    }\n    result\n}",
+        "call": "f(&[\"a\", \"b\"], &[1, 2])",
+        "answer": "{\"a\":1,\"b\":2}"
+      },
+      "java": {
+        "code": "static Map<String, Integer> f(String[] a, int[] b) {\n    Map<String, Integer> result = new HashMap<>();\n    for (int i = 0; i < a.length; i++) {\n        result.put(a[i], b[i]);\n    }\n    return result;\n}",
+        "call": "f(new String[] {\"a\", \"b\"}, new int[] {1, 2})",
+        "answer": "{\"a\":1,\"b\":2}"
+      },
+      "cpp": {
+        "code": "map<string, int> f(vector<string> a, vector<int> b) {\n    map<string, int> result;\n    for (int i = 0; i < a.size(); i++) {\n        result[a[i]] = b[i];\n    }\n    return result;\n}",
+        "call": "f({\"a\", \"b\"}, {1, 2})",
+        "answer": "{\"a\":1,\"b\":2}"
+      }
+    }
+  },
+  {
     "id": "dicts-medium-1",
     "topic": "dicts",
     "difficulty": "medium",
@@ -1204,6 +1290,92 @@
     }
   },
   {
+    "id": "dicts-medium-3",
+    "topic": "dicts",
+    "difficulty": "medium",
+    "description": "Merges two maps, adding the values of keys they share",
+    "wrongDescriptions": [
+      "Merges two maps, keeping the larger value of keys they share",
+      "Merges two maps, keeping the second value of keys they share",
+      "Keeps only the keys two maps share, adding their values"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(a, b):\n    result = dict(a)\n    for key, value in b.items():\n        result[key] = result.get(key, 0) + value\n    return result",
+        "call": "f({'a': 1, 'b': 2}, {'b': 3, 'c': 4})",
+        "answer": "{'a': 1, 'b': 5, 'c': 4}"
+      },
+      "javascript": {
+        "code": "function f(a, b) {\n  const result = { ...a };\n  for (const [key, value] of Object.entries(b)) {\n    result[key] = (result[key] ?? 0) + value;\n  }\n  return result;\n}",
+        "call": "f({ a: 1, b: 2 }, { b: 3, c: 4 })",
+        "answer": "{\"a\":1,\"b\":5,\"c\":4}"
+      },
+      "go": {
+        "code": "func f(a, b map[string]int) map[string]int {\n\tresult := maps.Clone(a)\n\tfor key, value := range b {\n\t\tresult[key] += value\n\t}\n\treturn result\n}",
+        "call": "f(map[string]int{\"a\": 1, \"b\": 2}, map[string]int{\"b\": 3, \"c\": 4})",
+        "answer": "{\"a\":1,\"b\":5,\"c\":4}"
+      },
+      "rust": {
+        "code": "fn f(a: HashMap<String, i32>, b: HashMap<String, i32>) -> HashMap<String, i32> {\n    let mut result = a;\n    for (key, value) in b {\n        *result.entry(key).or_insert(0) += value;\n    }\n    result\n}",
+        "call": "f(HashMap::from([(\"a\".to_string(), 1), (\"b\".to_string(), 2)]), HashMap::from([(\"b\".to_string(), 3), (\"c\".to_string(), 4)]))",
+        "answer": "{\"a\":1,\"b\":5,\"c\":4}"
+      },
+      "java": {
+        "code": "static Map<String, Integer> f(Map<String, Integer> a, Map<String, Integer> b) {\n    Map<String, Integer> result = new HashMap<>(a);\n    for (String key : b.keySet()) {\n        result.put(key, result.getOrDefault(key, 0) + b.get(key));\n    }\n    return result;\n}",
+        "call": "f(Map.of(\"a\", 1, \"b\", 2), Map.of(\"b\", 3, \"c\", 4))",
+        "answer": "{\"a\":1,\"b\":5,\"c\":4}"
+      },
+      "cpp": {
+        "code": "map<string, int> f(map<string, int> a, map<string, int> b) {\n    map<string, int> result = a;\n    for (auto& [key, value] : b) {\n        result[key] += value;\n    }\n    return result;\n}",
+        "call": "f({{\"a\", 1}, {\"b\", 2}}, {{\"b\", 3}, {\"c\", 4}})",
+        "answer": "{\"a\":1,\"b\":5,\"c\":4}"
+      }
+    }
+  },
+  {
+    "id": "dicts-medium-4",
+    "topic": "dicts",
+    "difficulty": "medium",
+    "description": "Finds the first character that appears only once",
+    "wrongDescriptions": [
+      "Finds the first character that appears more than once",
+      "Finds the last character that appears only once",
+      "Finds the character that appears most often"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in text:\n        if counts[ch] == 1:\n            return ch\n    return ''",
+        "call": "f('level')",
+        "answer": "'v'"
+      },
+      "javascript": {
+        "code": "function f(text) {\n  const counts = {};\n  for (const ch of text) {\n    counts[ch] = (counts[ch] ?? 0) + 1;\n  }\n  for (const ch of text) {\n    if (counts[ch] === 1) {\n      return ch;\n    }\n  }\n  return '';\n}",
+        "call": "f('level')",
+        "answer": "\"v\""
+      },
+      "go": {
+        "code": "func f(text string) string {\n\tcounts := map[rune]int{}\n\tfor _, ch := range text {\n\t\tcounts[ch]++\n\t}\n\tfor _, ch := range text {\n\t\tif counts[ch] == 1 {\n\t\t\treturn string(ch)\n\t\t}\n\t}\n\treturn \"\"\n}",
+        "call": "f(\"level\")",
+        "answer": "\"v\""
+      },
+      "rust": {
+        "code": "fn f(text: &str) -> String {\n    let mut counts = HashMap::new();\n    for ch in text.chars() {\n        *counts.entry(ch).or_insert(0) += 1;\n    }\n    for ch in text.chars() {\n        if counts[&ch] == 1 {\n            return ch.to_string();\n        }\n    }\n    String::new()\n}",
+        "call": "f(\"level\")",
+        "answer": "\"v\""
+      },
+      "java": {
+        "code": "static String f(String text) {\n    Map<Character, Integer> counts = new HashMap<>();\n    for (char ch : text.toCharArray()) {\n        counts.put(ch, counts.getOrDefault(ch, 0) + 1);\n    }\n    for (char ch : text.toCharArray()) {\n        if (counts.get(ch) == 1) {\n            return String.valueOf(ch);\n        }\n    }\n    return \"\";\n}",
+        "call": "f(\"level\")",
+        "answer": "\"v\""
+      },
+      "cpp": {
+        "code": "string f(string text) {\n    map<char, int> counts;\n    for (char ch : text) {\n        counts[ch]++;\n    }\n    for (char ch : text) {\n        if (counts[ch] == 1) {\n            return string(1, ch);\n        }\n    }\n    return \"\";\n}",
+        "call": "f(\"level\")",
+        "answer": "\"v\""
+      }
+    }
+  },
+  {
     "id": "dicts-hard-1",
     "topic": "dicts",
     "difficulty": "hard",
@@ -1286,6 +1458,92 @@
         "code": "vector<vector<string>> f(vector<string> words) {\n    map<string, vector<string>> groups;\n    for (string word : words) {\n        string key = word;\n        sort(key.begin(), key.end());\n        groups[key].push_back(word);\n    }\n    vector<vector<string>> result;\n    for (auto& [key, group] : groups) {\n        if (group.size() > 1) {\n            result.push_back(group);\n        }\n    }\n    return result;\n}",
         "call": "f({\"tea\", \"dog\", \"eat\"})",
         "answer": "[[\"tea\",\"eat\"]]"
+      }
+    }
+  },
+  {
+    "id": "dicts-hard-3",
+    "topic": "dicts",
+    "difficulty": "hard",
+    "description": "Checks whether two equal numbers are at most k places apart",
+    "wrongDescriptions": [
+      "Checks whether two equal numbers are more than k places apart",
+      "Checks whether two neighboring numbers differ by at most k",
+      "Checks whether any number appears at least k times"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums, k):\n    seen = {}\n    for i, n in enumerate(nums):\n        if n in seen and i - seen[n] <= k:\n            return True\n        seen[n] = i\n    return False",
+        "call": "f([1, 5, 1, 7], 2)",
+        "answer": "True"
+      },
+      "javascript": {
+        "code": "function f(nums, k) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    if (seen.has(nums[i]) && i - seen.get(nums[i]) <= k) {\n      return true;\n    }\n    seen.set(nums[i], i);\n  }\n  return false;\n}",
+        "call": "f([1, 5, 1, 7], 2)",
+        "answer": "true"
+      },
+      "go": {
+        "code": "func f(nums []int, k int) bool {\n\tseen := map[int]int{}\n\tfor i, n := range nums {\n\t\tif j, ok := seen[n]; ok && i-j <= k {\n\t\t\treturn true\n\t\t}\n\t\tseen[n] = i\n\t}\n\treturn false\n}",
+        "call": "f([]int{1, 5, 1, 7}, 2)",
+        "answer": "true"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32], k: usize) -> bool {\n    let mut seen = HashMap::new();\n    for (i, &n) in nums.iter().enumerate() {\n        if seen.contains_key(&n) && i - seen[&n] <= k {\n            return true;\n        }\n        seen.insert(n, i);\n    }\n    false\n}",
+        "call": "f(&[1, 5, 1, 7], 2)",
+        "answer": "true"
+      },
+      "java": {
+        "code": "static boolean f(int[] nums, int k) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        if (seen.containsKey(nums[i]) && i - seen.get(nums[i]) <= k) {\n            return true;\n        }\n        seen.put(nums[i], i);\n    }\n    return false;\n}",
+        "call": "f(new int[] {1, 5, 1, 7}, 2)",
+        "answer": "true"
+      },
+      "cpp": {
+        "code": "bool f(vector<int> nums, int k) {\n    unordered_map<int, int> seen;\n    for (int i = 0; i < nums.size(); i++) {\n        if (seen.contains(nums[i]) && i - seen[nums[i]] <= k) {\n            return true;\n        }\n        seen[nums[i]] = i;\n    }\n    return false;\n}",
+        "call": "f({1, 5, 1, 7}, 2)",
+        "answer": "true"
+      }
+    }
+  },
+  {
+    "id": "dicts-hard-4",
+    "topic": "dicts",
+    "difficulty": "hard",
+    "description": "Counts the runs of neighboring numbers that add up to target",
+    "wrongDescriptions": [
+      "Counts the pairs of numbers that add up to target",
+      "Finds the length of the longest run that adds up to target",
+      "Counts how many numbers it takes for the total to reach target"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums, target):\n    counts = {0: 1}\n    total = 0\n    result = 0\n    for n in nums:\n        total += n\n        result += counts.get(total - target, 0)\n        counts[total] = counts.get(total, 0) + 1\n    return result",
+        "call": "f([1, 2, 3], 3)",
+        "answer": "2"
+      },
+      "javascript": {
+        "code": "function f(nums, target) {\n  const counts = { 0: 1 };\n  let total = 0;\n  let result = 0;\n  for (const n of nums) {\n    total += n;\n    result += counts[total - target] ?? 0;\n    counts[total] = (counts[total] ?? 0) + 1;\n  }\n  return result;\n}",
+        "call": "f([1, 2, 3], 3)",
+        "answer": "2"
+      },
+      "go": {
+        "code": "func f(nums []int, target int) int {\n\tcounts := map[int]int{0: 1}\n\ttotal, result := 0, 0\n\tfor _, n := range nums {\n\t\ttotal += n\n\t\tresult += counts[total-target]\n\t\tcounts[total]++\n\t}\n\treturn result\n}",
+        "call": "f([]int{1, 2, 3}, 3)",
+        "answer": "2"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32], target: i32) -> i32 {\n    let mut counts = HashMap::from([(0, 1)]);\n    let mut total = 0;\n    let mut result = 0;\n    for n in nums {\n        total += n;\n        result += counts.get(&(total - target)).unwrap_or(&0);\n        *counts.entry(total).or_insert(0) += 1;\n    }\n    result\n}",
+        "call": "f(&[1, 2, 3], 3)",
+        "answer": "2"
+      },
+      "java": {
+        "code": "static int f(int[] nums, int target) {\n    Map<Integer, Integer> counts = new HashMap<>();\n    counts.put(0, 1);\n    int total = 0;\n    int result = 0;\n    for (int n : nums) {\n        total += n;\n        result += counts.getOrDefault(total - target, 0);\n        counts.put(total, counts.getOrDefault(total, 0) + 1);\n    }\n    return result;\n}",
+        "call": "f(new int[] {1, 2, 3}, 3)",
+        "answer": "2"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums, int target) {\n    map<int, int> counts = {{0, 1}};\n    int total = 0;\n    int result = 0;\n    for (int n : nums) {\n        total += n;\n        result += counts[total - target];\n        counts[total]++;\n    }\n    return result;\n}",
+        "call": "f({1, 2, 3}, 3)",
+        "answer": "2"
       }
     }
   },
