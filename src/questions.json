@@ -2150,6 +2150,92 @@
     }
   },
   {
+    "id": "recursion-easy-3",
+    "topic": "recursion",
+    "difficulty": "easy",
+    "description": "Adds up the numbers in the list",
+    "wrongDescriptions": [
+      "Counts the numbers in the list",
+      "Finds the largest number in the list",
+      "Multiplies the numbers in the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    if not nums:\n        return 0\n    return nums[0] + f(nums[1:])",
+        "call": "f([4, 1, 5])",
+        "answer": "10"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  if (nums.length === 0) {\n    return 0;\n  }\n  return nums[0] + f(nums.slice(1));\n}",
+        "call": "f([4, 1, 5])",
+        "answer": "10"
+      },
+      "go": {
+        "code": "func f(nums []int) int {\n\tif len(nums) == 0 {\n\t\treturn 0\n\t}\n\treturn nums[0] + f(nums[1:])\n}",
+        "call": "f([]int{4, 1, 5})",
+        "answer": "10"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> i32 {\n    if nums.is_empty() {\n        return 0;\n    }\n    nums[0] + f(&nums[1..])\n}",
+        "call": "f(&[4, 1, 5])",
+        "answer": "10"
+      },
+      "java": {
+        "code": "static int f(List<Integer> nums) {\n    if (nums.isEmpty()) {\n        return 0;\n    }\n    return nums.get(0) + f(nums.subList(1, nums.size()));\n}",
+        "call": "f(List.of(4, 1, 5))",
+        "answer": "10"
+      },
+      "cpp": {
+        "code": "int f(vector<int> nums) {\n    if (nums.empty()) {\n        return 0;\n    }\n    vector<int> rest(nums.begin() + 1, nums.end());\n    return nums[0] + f(rest);\n}",
+        "call": "f({4, 1, 5})",
+        "answer": "10"
+      }
+    }
+  },
+  {
+    "id": "recursion-easy-4",
+    "topic": "recursion",
+    "difficulty": "easy",
+    "description": "Checks whether target is anywhere in the list",
+    "wrongDescriptions": [
+      "Checks whether target is the first item in the list",
+      "Checks whether target is the only item in the list",
+      "Checks whether target is missing from the list"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(items, target):\n    if not items:\n        return False\n    if items[0] == target:\n        return True\n    return f(items[1:], target)",
+        "call": "f([3, 7, 9], 7)",
+        "answer": "True"
+      },
+      "javascript": {
+        "code": "function f(items, target) {\n  if (items.length === 0) {\n    return false;\n  }\n  if (items[0] === target) {\n    return true;\n  }\n  return f(items.slice(1), target);\n}",
+        "call": "f([3, 7, 9], 7)",
+        "answer": "true"
+      },
+      "go": {
+        "code": "func f(items []int, target int) bool {\n\tif len(items) == 0 {\n\t\treturn false\n\t}\n\tif items[0] == target {\n\t\treturn true\n\t}\n\treturn f(items[1:], target)\n}",
+        "call": "f([]int{3, 7, 9}, 7)",
+        "answer": "true"
+      },
+      "rust": {
+        "code": "fn f(items: &[i32], target: i32) -> bool {\n    if items.is_empty() {\n        return false;\n    }\n    if items[0] == target {\n        return true;\n    }\n    f(&items[1..], target)\n}",
+        "call": "f(&[3, 7, 9], 7)",
+        "answer": "true"
+      },
+      "java": {
+        "code": "static boolean f(List<Integer> items, int target) {\n    if (items.isEmpty()) {\n        return false;\n    }\n    if (items.get(0) == target) {\n        return true;\n    }\n    return f(items.subList(1, items.size()), target);\n}",
+        "call": "f(List.of(3, 7, 9), 7)",
+        "answer": "true"
+      },
+      "cpp": {
+        "code": "bool f(vector<int> items, int target) {\n    if (items.empty()) {\n        return false;\n    }\n    if (items[0] == target) {\n        return true;\n    }\n    vector<int> rest(items.begin() + 1, items.end());\n    return f(rest, target);\n}",
+        "call": "f({3, 7, 9}, 7)",
+        "answer": "true"
+      }
+    }
+  },
+  {
     "id": "recursion-medium-1",
     "topic": "recursion",
     "difficulty": "medium",
@@ -2236,6 +2322,92 @@
     }
   },
   {
+    "id": "recursion-medium-3",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "description": "Counts the ways to climb n steps, 1 or 2 at a time",
+    "wrongDescriptions": [
+      "Counts the ways to put n different items in order",
+      "Counts the ways to flip n coins, heads or tails",
+      "Counts the pairs you can make from n items"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    if n <= 1:\n        return 1\n    return f(n - 1) + f(n - 2)",
+        "call": "f(4)",
+        "answer": "5"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return f(n - 1) + f(n - 2);\n}",
+        "call": "f(4)",
+        "answer": "5"
+      },
+      "go": {
+        "code": "func f(n int) int {\n\tif n <= 1 {\n\t\treturn 1\n\t}\n\treturn f(n-1) + f(n-2)\n}",
+        "call": "f(4)",
+        "answer": "5"
+      },
+      "rust": {
+        "code": "fn f(n: u32) -> u32 {\n    if n <= 1 {\n        return 1;\n    }\n    f(n - 1) + f(n - 2)\n}",
+        "call": "f(4)",
+        "answer": "5"
+      },
+      "java": {
+        "code": "static int f(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return f(n - 1) + f(n - 2);\n}",
+        "call": "f(4)",
+        "answer": "5"
+      },
+      "cpp": {
+        "code": "int f(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return f(n - 1) + f(n - 2);\n}",
+        "call": "f(4)",
+        "answer": "5"
+      }
+    }
+  },
+  {
+    "id": "recursion-medium-4",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "description": "Writes a number in binary",
+    "wrongDescriptions": [
+      "Writes a number backwards",
+      "Writes half of a number",
+      "Writes a number as 0 if even or 1 if odd"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(n):\n    if n < 2:\n        return str(n)\n    return f(n // 2) + str(n % 2)",
+        "call": "f(10)",
+        "answer": "'1010'"
+      },
+      "javascript": {
+        "code": "function f(n) {\n  if (n < 2) {\n    return String(n);\n  }\n  return f(Math.floor(n / 2)) + String(n % 2);\n}",
+        "call": "f(10)",
+        "answer": "\"1010\""
+      },
+      "go": {
+        "code": "func f(n int) string {\n\tif n < 2 {\n\t\treturn fmt.Sprint(n)\n\t}\n\treturn f(n/2) + fmt.Sprint(n%2)\n}",
+        "call": "f(10)",
+        "answer": "\"1010\""
+      },
+      "rust": {
+        "code": "fn f(n: u32) -> String {\n    if n < 2 {\n        return n.to_string();\n    }\n    f(n / 2) + &(n % 2).to_string()\n}",
+        "call": "f(10)",
+        "answer": "\"1010\""
+      },
+      "java": {
+        "code": "static String f(int n) {\n    if (n < 2) {\n        return String.valueOf(n);\n    }\n    return f(n / 2) + String.valueOf(n % 2);\n}",
+        "call": "f(10)",
+        "answer": "\"1010\""
+      },
+      "cpp": {
+        "code": "string f(int n) {\n    if (n < 2) {\n        return to_string(n);\n    }\n    return f(n / 2) + to_string(n % 2);\n}",
+        "call": "f(10)",
+        "answer": "\"1010\""
+      }
+    }
+  },
+  {
     "id": "recursion-hard-1",
     "topic": "recursion",
     "difficulty": "hard",
@@ -2318,6 +2490,92 @@
         "code": "vector<vector<int>> f(vector<int> items) {\n    if (items.size() <= 1) {\n        return {items};\n    }\n    vector<vector<int>> result;\n    for (int i = 0; i < items.size(); i++) {\n        vector<int> rest = items;\n        rest.erase(rest.begin() + i);\n        for (vector<int> p : f(rest)) {\n            p.insert(p.begin(), items[i]);\n            result.push_back(p);\n        }\n    }\n    return result;\n}",
         "call": "f({1, 2})",
         "answer": "[[1,2],[2,1]]"
+      }
+    }
+  },
+  {
+    "id": "recursion-hard-3",
+    "topic": "recursion",
+    "difficulty": "hard",
+    "description": "Sorts the numbers from smallest to largest",
+    "wrongDescriptions": [
+      "Sorts the numbers from largest to smallest",
+      "Sorts the numbers and removes any duplicates",
+      "Moves the smallest number to the front"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(nums):\n    if len(nums) <= 1:\n        return nums\n    first, rest = nums[0], nums[1:]\n    a = [n for n in rest if n < first]\n    b = [n for n in rest if n >= first]\n    return f(a) + [first] + f(b)",
+        "call": "f([4, 2, 5, 1])",
+        "answer": "[1, 2, 4, 5]"
+      },
+      "javascript": {
+        "code": "function f(nums) {\n  if (nums.length <= 1) {\n    return nums;\n  }\n  const [first, ...rest] = nums;\n  const a = rest.filter((n) => n < first);\n  const b = rest.filter((n) => n >= first);\n  return [...f(a), first, ...f(b)];\n}",
+        "call": "f([4, 2, 5, 1])",
+        "answer": "[1,2,4,5]"
+      },
+      "go": {
+        "code": "func f(nums []int) []int {\n\tif len(nums) <= 1 {\n\t\treturn nums\n\t}\n\tfirst := nums[0]\n\ta, b := []int{}, []int{}\n\tfor _, n := range nums[1:] {\n\t\tif n < first {\n\t\t\ta = append(a, n)\n\t\t} else {\n\t\t\tb = append(b, n)\n\t\t}\n\t}\n\treturn slices.Concat(f(a), []int{first}, f(b))\n}",
+        "call": "f([]int{4, 2, 5, 1})",
+        "answer": "[1,2,4,5]"
+      },
+      "rust": {
+        "code": "fn f(nums: &[i32]) -> Vec<i32> {\n    if nums.len() <= 1 {\n        return nums.to_vec();\n    }\n    let first = nums[0];\n    let (mut a, mut b) = (vec![], vec![]);\n    for &n in &nums[1..] {\n        if n < first {\n            a.push(n);\n        } else {\n            b.push(n);\n        }\n    }\n    [f(&a), vec![first], f(&b)].concat()\n}",
+        "call": "f(&[4, 2, 5, 1])",
+        "answer": "[1,2,4,5]"
+      },
+      "java": {
+        "code": "static List<Integer> f(List<Integer> nums) {\n    if (nums.size() <= 1) {\n        return nums;\n    }\n    int first = nums.get(0);\n    List<Integer> rest = nums.subList(1, nums.size());\n    List<Integer> a = rest.stream().filter(n -> n < first).toList();\n    List<Integer> b = rest.stream().filter(n -> n >= first).toList();\n    List<Integer> result = new ArrayList<>(f(a));\n    result.add(first);\n    result.addAll(f(b));\n    return result;\n}",
+        "call": "f(List.of(4, 2, 5, 1))",
+        "answer": "[1,2,4,5]"
+      },
+      "cpp": {
+        "code": "vector<int> f(vector<int> nums) {\n    if (nums.size() <= 1) {\n        return nums;\n    }\n    vector<int> a, b;\n    for (int i = 1; i < nums.size(); i++) {\n        (nums[i] < nums[0] ? a : b).push_back(nums[i]);\n    }\n    vector<int> result = f(a);\n    result.push_back(nums[0]);\n    vector<int> after = f(b);\n    result.insert(result.end(), after.begin(), after.end());\n    return result;\n}",
+        "call": "f({4, 2, 5, 1})",
+        "answer": "[1,2,4,5]"
+      }
+    }
+  },
+  {
+    "id": "recursion-hard-4",
+    "topic": "recursion",
+    "difficulty": "hard",
+    "description": "Counts the ways to make amount if coins can be reused",
+    "wrongDescriptions": [
+      "Counts the ways to make amount using each coin once",
+      "Finds the fewest coins needed to make amount exactly",
+      "Finds the most coins that can be used to make amount"
+    ],
+    "versions": {
+      "python": {
+        "code": "def f(coins, amount):\n    if amount == 0:\n        return 1\n    if amount < 0 or not coins:\n        return 0\n    return f(coins, amount - coins[0]) + f(coins[1:], amount)",
+        "call": "f([1, 2, 5], 5)",
+        "answer": "4"
+      },
+      "javascript": {
+        "code": "function f(coins, amount) {\n  if (amount === 0) {\n    return 1;\n  }\n  if (amount < 0 || coins.length === 0) {\n    return 0;\n  }\n  return f(coins, amount - coins[0]) + f(coins.slice(1), amount);\n}",
+        "call": "f([1, 2, 5], 5)",
+        "answer": "4"
+      },
+      "go": {
+        "code": "func f(coins []int, amount int) int {\n\tif amount == 0 {\n\t\treturn 1\n\t}\n\tif amount < 0 || len(coins) == 0 {\n\t\treturn 0\n\t}\n\treturn f(coins, amount-coins[0]) + f(coins[1:], amount)\n}",
+        "call": "f([]int{1, 2, 5}, 5)",
+        "answer": "4"
+      },
+      "rust": {
+        "code": "fn f(coins: &[i32], amount: i32) -> i32 {\n    if amount == 0 {\n        return 1;\n    }\n    if amount < 0 || coins.is_empty() {\n        return 0;\n    }\n    f(coins, amount - coins[0]) + f(&coins[1..], amount)\n}",
+        "call": "f(&[1, 2, 5], 5)",
+        "answer": "4"
+      },
+      "java": {
+        "code": "static int f(List<Integer> coins, int amount) {\n    if (amount == 0) {\n        return 1;\n    }\n    if (amount < 0 || coins.isEmpty()) {\n        return 0;\n    }\n    List<Integer> rest = coins.subList(1, coins.size());\n    return f(coins, amount - coins.get(0)) + f(rest, amount);\n}",
+        "call": "f(List.of(1, 2, 5), 5)",
+        "answer": "4"
+      },
+      "cpp": {
+        "code": "int f(vector<int> coins, int amount) {\n    if (amount == 0) {\n        return 1;\n    }\n    if (amount < 0 || coins.empty()) {\n        return 0;\n    }\n    vector<int> rest(coins.begin() + 1, coins.end());\n    return f(coins, amount - coins[0]) + f(rest, amount);\n}",
+        "call": "f({1, 2, 5}, 5)",
+        "answer": "4"
       }
     }
   }
