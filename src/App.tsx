@@ -38,6 +38,8 @@ function App() {
   const [language, setLanguage] = useState(loadLanguage)
   const [mode, setMode] = useState(loadMode)
   const [playing, setPlaying] = useState(false)
+  // Used as each game's key: a new number makes React start a fresh game.
+  const [gameNumber, setGameNumber] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
   // Opens by itself on the first visit.
   const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp())
@@ -45,6 +47,13 @@ function App() {
   function start() {
     setResult(null)
     setPlaying(true)
+  }
+
+  const restart = useCallback(() => setGameNumber((n) => n + 1), [])
+
+  function restartStreak(score: number) {
+    updateBest('streak', language, score)
+    restart()
   }
 
   function changeLanguage(next: Language) {
@@ -109,21 +118,37 @@ function App() {
   }, [playing, helpOpen, language, mode])
 
   if (playing && mode === 'speed') {
-    return <SpeedGame language={language} onFinish={finishSpeed} />
+    return (
+      <SpeedGame
+        key={gameNumber}
+        language={language}
+        onFinish={finishSpeed}
+        onRestart={restart}
+      />
+    )
   }
 
   if (playing && mode === 'practice') {
     return (
       <PracticeGame
+        key={gameNumber}
         language={language}
         onFinish={finishPractice}
         onQuit={() => setPlaying(false)}
+        onRestart={restart}
       />
     )
   }
 
   if (playing && mode === 'streak') {
-    return <StreakGame language={language} onFinish={finishStreak} />
+    return (
+      <StreakGame
+        key={gameNumber}
+        language={language}
+        onFinish={finishStreak}
+        onRestart={restartStreak}
+      />
+    )
   }
 
   return (

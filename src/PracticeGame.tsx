@@ -14,9 +14,10 @@ type Props = {
   language: Language
   onFinish: (answers: PracticeAnswer[]) => void
   onQuit: () => void
+  onRestart: () => void
 }
 
-export function PracticeGame({ language, onFinish, onQuit }: Props) {
+export function PracticeGame({ language, onFinish, onQuit, onRestart }: Props) {
   const [practice, setPractice] = useState(startPractice)
   const { questions, index, choices, picked, answers } = practice
   const last = isLastQuestion(practice)
@@ -51,7 +52,7 @@ export function PracticeGame({ language, onFinish, onQuit }: Props) {
 
   return (
     <Layout
-      playing
+      onRestart={onRestart}
       footer={
         <>
           {picked === null ? (

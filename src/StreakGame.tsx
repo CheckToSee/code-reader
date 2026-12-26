@@ -9,9 +9,11 @@ import type { Language } from './types'
 type Props = {
   language: Language
   onFinish: (score: number) => void
+  /** Gets the score too, so a new best isn't lost. */
+  onRestart: (score: number) => void
 }
 
-export function StreakGame({ language, onFinish }: Props) {
+export function StreakGame({ language, onFinish, onRestart }: Props) {
   const [streak, setStreak] = useState(() => startStreak(Date.now()))
   const [now, setNow] = useState(() => Date.now())
   const [best] = useState(() => loadBest('streak', language))
@@ -56,7 +58,7 @@ export function StreakGame({ language, onFinish }: Props) {
 
   return (
     <Layout
-      playing
+      onRestart={() => onRestart(score)}
       footer={
         !ended ? (
           <>

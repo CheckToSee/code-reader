@@ -9,9 +9,10 @@ import type { Language } from './types'
 type Props = {
   language: Language
   onFinish: (answers: Answer[]) => void
+  onRestart: () => void
 }
 
-export function SpeedGame({ language, onFinish }: Props) {
+export function SpeedGame({ language, onFinish, onRestart }: Props) {
   const [round, setRound] = useState(() => startRound(language, Date.now()))
   const [now, setNow] = useState(() => Date.now())
   const timeLeft = Math.min(ROUND_MS, Math.max(0, round.endsAt - now))
@@ -51,7 +52,7 @@ export function SpeedGame({ language, onFinish }: Props) {
 
   return (
     <Layout
-      playing
+      onRestart={onRestart}
       footer={
         <span>
           <kbd>1</kbd>-<kbd>4</kbd> Choose
